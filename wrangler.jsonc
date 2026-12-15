@@ -1,7 +1,5 @@
 {
-  "name": "thien-loc-khang",
+  "name": "thienlockhang",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" },
-  "workers_dev": true,
-  "preview_urls": false
+  "pages_build_output_dir": "./"
 }

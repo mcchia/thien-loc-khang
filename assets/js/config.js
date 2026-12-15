@@ -60,5 +60,5 @@ window.TLK_CONFIG = {
   allowIndexing: false,
 
   // Public URL of this site once published (used for canonical / OG tags)
-  siteUrl: "https://thien-loc-khang.chiamingcat.workers.dev/"
+  siteUrl: "https://thienlockhang.pages.dev/"
 };
