@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Replace with "Allow: /" and add a Sitemap line when allowIndexing is switched on in assets/js/config.js
