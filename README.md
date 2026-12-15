@@ -36,5 +36,5 @@ Prices, payment terms, quotation numbers, director/shareholder names and ID numb
 The company was registered in April 2025, so the site speaks of documentation and responsiveness rather than "years of experience".
 
 ## Deploy (free) — Cloudflare Pages
-Live: https://thienlockhang.pages.dev/ (project name `thienlockhang`, production branch `main`, no build command, output directory `/`). Every push to `main` redeploys.
+Live: https://thienlockhang.pages.dev/ (project name `thienlockhang`, production branch `main`, no build command, output directory `public`). Every push to `main` redeploys.
 A custom domain such as thienlockhang.vn is the only paid item (domain registration) and is optional.
