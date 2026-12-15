@@ -1,7 +1,7 @@
 # Thiên Lộc Khang — corporate website
 
 Static, bilingual (EN / VI) B2B website. No build step; works on GitHub Pages.
-Hosted free on Cloudflare Pages (or Netlify) straight from this repo; no build step. Planned address: https://thienlockhang.pages.dev/
+Hosted free on Cloudflare Pages (or Netlify) straight from this repo; no build step. Live address: https://thien-loc-khang.chiamingcat.workers.dev/
 
 ```
 index.html            page structure + English copy
@@ -35,10 +35,7 @@ Preview locally: `python3 -m http.server` in this folder.
 Prices, payment terms, quotation numbers, director/shareholder names and ID numbers, residential addresses, capital structure, customer names, and any claim of export history, certifications (BRC, ISO, HACCP, GlobalG.A.P., organic), capacity or testimonials — none are supported by the supplied files.
 The company was registered in April 2025, so the site speaks of documentation and responsiveness rather than "years of experience".
 
-## Deploy (free) — Cloudflare Pages
-1. Sign in at dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → pick `mcchia/thien-loc-khang`.
-2. Project name `thienlockhang` (gives `https://thienlockhang.pages.dev`). Production branch `main`. Framework preset **None**, build command empty, output directory `/`.
-3. Save and Deploy. Every push to `main` redeploys automatically.
-If the name is taken, choose another and update the `https://thienlockhang.pages.dev/` URLs in `index.html` and `assets/js/config.js`.
-(Netlify works the same way: Add new site → Import from Git, no build command, publish directory `.`.)
-A custom domain such as thienlockhang.vn is the only paid item (a domain registration); it is optional.
+## Deploy (free) — Cloudflare
+Deployed as a Cloudflare Worker with static assets (`wrangler.jsonc` publishes the repo root; `.assetsignore` keeps config/README out). Every push to `main` redeploys.
+Live: https://thien-loc-khang.chiamingcat.workers.dev/
+A custom domain such as thienlockhang.vn is the only paid item (domain registration) and is optional.

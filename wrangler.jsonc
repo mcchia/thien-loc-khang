@@ -1,0 +1,7 @@
+{
+  "name": "thien-loc-khang",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" },
+  "workers_dev": true,
+  "preview_urls": false
+}
