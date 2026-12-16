@@ -55,6 +55,49 @@ window.TLK_CONFIG = {
     showEvents: true
   },
 
+  // ---------------------------------------------------------------
+  // B2C ONLINE ORDERS  (page: /shop/)
+  // ---------------------------------------------------------------
+  shop: {
+    // [REVIEW] Where orders are delivered. Strongly recommended: create a free Formspree form
+    // (formspree.io, free tier = 50 submissions / month) and paste its URL here.
+    // While empty, the customer finishes the order by sending it to you via Zalo or email
+    // (the order text is prepared for them) — you only receive it if they press send.
+    orderEndpoint: "",
+
+    // Zalo number for orders (digits only, Vietnamese format). Leave "" to hide the Zalo button.
+    zalo: "0983050104",
+
+    currency: "VND",
+
+    // [REVIEW] Retail prices in VND, including VAT. NO prices were supplied for retail,
+    // so they are null: the page then shows "price confirmed by phone" and still accepts orders.
+    // Example: price: 45000
+    products: [
+      { id: "st25-1kg", nameVi: "Gạo thơm ST25 Lộc Khang — túi 1 kg", nameEn: "Lộc Khang ST25 fragrant rice — 1 kg bag",
+        weightKg: 1, price: null, image: "/assets/img/pack-front.webp",
+        imageIsIllustration: true,   // [REVIEW] pack photo shows the 5 kg bag; replace with a 1 kg photo
+        maxQty: 50 },
+      { id: "st25-5kg", nameVi: "Gạo thơm ST25 Lộc Khang — túi 5 kg", nameEn: "Lộc Khang ST25 fragrant rice — 5 kg bag",
+        weightKg: 5, price: null, image: "/assets/img/pack-front.webp",
+        imageIsIllustration: false,
+        maxQty: 50 }
+    ],
+
+    // [REVIEW] Delivery wording. Fees and areas were not supplied, so the page says the fee
+    // is confirmed when you call the customer back.
+    deliveryAreaVi: "Giao hàng toàn quốc qua đơn vị vận chuyển; nội thành Hà Nội có thể giao nhanh hơn.",
+    deliveryAreaEn: "Nationwide delivery by courier; inner Hanoi may be faster.",
+
+    // Payment methods offered at checkout
+    payment: {
+      cod: true,              // cash on delivery
+      bankTransfer: true      // shows bank details below after ordering, if filled in
+    },
+    // [REVIEW] Company bank account for transfers. Leave blank to say "we will send details when we call".
+    bank: { bankName: "", accountName: "", accountNumber: "" }
+  },
+
   // Set to true only after you have reviewed every [REVIEW] item.
   // While false the page carries <meta name="robots" content="noindex"> (injected by main.js)
   allowIndexing: false,

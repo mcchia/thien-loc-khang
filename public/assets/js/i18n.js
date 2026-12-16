@@ -7,7 +7,7 @@ window.TLK_VI = {
   skip: "Chuyển đến nội dung",
   brand_sub: "Nhà cung cấp gạo Việt Nam",
   nav_about: "Giới thiệu", nav_products: "Sản phẩm", nav_quality: "Chất lượng", nav_production: "Sản xuất",
-  nav_partners: "Hợp tác", nav_gifting: "Quà tặng", nav_contact: "Liên hệ",
+  nav_partners: "Hợp tác", nav_gifting: "Quà tặng", nav_contact: "Liên hệ", nav_shop: "Mua lẻ online",
   cta_quote: "Yêu cầu báo giá", cta_samples: "Yêu cầu mẫu thử",
   hero_title: "Gạo Việt chất lượng –<br><em>Kết nối đối tác toàn cầu.</em>",
   hero_lead: "Gạo ST25 từ vùng Đồng bằng sông Cửu Long, có hồ sơ minh bạch và truy xuất được, đóng gói theo đơn hàng cho nhà nhập khẩu, nhà phân phối, hệ thống bán lẻ, doanh nghiệp dịch vụ thực phẩm và khách hàng doanh nghiệp.",
