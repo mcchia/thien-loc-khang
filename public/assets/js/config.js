@@ -59,10 +59,9 @@ window.TLK_CONFIG = {
   // B2C ONLINE ORDERS  (page: /shop/)
   // ---------------------------------------------------------------
   shop: {
-    // [REVIEW] Where orders are delivered. Strongly recommended: create a free Formspree form
-    // (formspree.io, free tier = 50 submissions / month) and paste its URL here.
-    // While empty, the customer finishes the order by sending it to you via Zalo or email
-    // (the order text is prepared for them) — you only receive it if they press send.
+    // [REVIEW] Google Apps Script web-app URL (ends in /exec) — see apps-script/Code.gs.
+    // Orders then go into the Google Sheet "Thiên Lộc Khang — Đơn hàng online" and you get an email.
+    // While empty, the customer must send the order to you via Zalo or email themselves.
     orderEndpoint: "",
 
     // Zalo number for orders (digits only, Vietnamese format). Leave "" to hide the Zalo button.
@@ -75,11 +74,11 @@ window.TLK_CONFIG = {
     // Example: price: 45000
     products: [
       { id: "st25-1kg", nameVi: "Gạo thơm ST25 Lộc Khang — túi 1 kg", nameEn: "Lộc Khang ST25 fragrant rice — 1 kg bag",
-        weightKg: 1, price: null, image: "/assets/img/pack-front.webp",
+        weightKg: 1, price: null, image: "/assets/img/pack-cutout.webp",
         imageIsIllustration: true,   // [REVIEW] pack photo shows the 5 kg bag; replace with a 1 kg photo
         maxQty: 50 },
       { id: "st25-5kg", nameVi: "Gạo thơm ST25 Lộc Khang — túi 5 kg", nameEn: "Lộc Khang ST25 fragrant rice — 5 kg bag",
-        weightKg: 5, price: null, image: "/assets/img/pack-front.webp",
+        weightKg: 5, price: null, image: "/assets/img/pack-cutout.webp",
         imageIsIllustration: false,
         maxQty: 50 }
     ],
@@ -89,13 +88,10 @@ window.TLK_CONFIG = {
     deliveryAreaVi: "Giao hàng toàn quốc qua đơn vị vận chuyển; nội thành Hà Nội có thể giao nhanh hơn.",
     deliveryAreaEn: "Nationwide delivery by courier; inner Hanoi may be faster.",
 
-    // Payment methods offered at checkout
-    payment: {
-      cod: true,              // cash on delivery
-      bankTransfer: true      // shows bank details below after ordering, if filled in
-    },
-    // [REVIEW] Company bank account for transfers. Leave blank to say "we will send details when we call".
-    bank: { bankName: "", accountName: "", accountNumber: "" }
+    // [REVIEW] Bank account for VietQR transfers. bankId = bank short name or BIN as listed on
+    // vietqr.io (e.g. "vcb", "tcb", "mb", "acb", "bidv", "vietinbank"). While empty, bank-transfer
+    // customers are told you will send details when you call.
+    bank: { bankId: "", accountNumber: "", accountName: "" }
   },
 
   // Set to true only after you have reviewed every [REVIEW] item.

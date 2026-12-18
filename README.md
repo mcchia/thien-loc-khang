@@ -35,19 +35,20 @@ Preview locally: `python3 -m http.server` in this folder.
 Prices, payment terms, quotation numbers, director/shareholder names and ID numbers, residential addresses, capital structure, customer names, and any claim of export history, certifications (BRC, ISO, HACCP, GlobalG.A.P., organic), capacity or testimonials — none are supported by the supplied files.
 The company was registered in April 2025, so the site speaks of documentation and responsiveness rather than "years of experience".
 
-## B2C order page — `/shop/`
-Retail ordering for consumers (Vietnamese by default, EN toggle). Customers add 1 kg / 5 kg bags, enter a delivery address and choose COD or bank transfer. **No payment is taken online**; the team calls each customer to confirm price, delivery fee and time. All settings are in `public/assets/js/config.js → shop`.
+## B2C landing page — `/shop/`
+Single-product page for consumers (Vietnamese default, EN toggle), built around the journey in `docs/customer-journey.md`: hook → reasons → trust → 3-step order → confirmation. COD or **VietQR** bank transfer; nothing is charged online.
 
-How orders reach you:
-- **Recommended:** set `shop.orderEndpoint` to a free Formspree form (formspree.io, 50 submissions/month free). Orders then arrive in your inbox with an order code (e.g. `TLK-261216-AB12`).
-- **Until then:** the customer gets a confirmation screen with the order pre-written and must press **Send via Zalo** (opens chat with 0983 050 104; order copied to clipboard) or **Send via email**. If they don't send it, you never receive it. Set the endpoint before promoting the page.
+**Orders → Google Sheet + email (free):**
+1. The sheet **"Thiên Lộc Khang — Đơn hàng online"** already exists in the owner's Google Drive (headers, status dropdown).
+2. Open it → Extensions → Apps Script → paste `apps-script/Code.gs` → Deploy → New deployment → Web app (Execute as: Me, Access: Anyone) → copy the `/exec` URL.
+3. Put that URL in `public/assets/js/config.js → shop.orderEndpoint`. Every order then becomes a row and an email to `linhnhk514@gmail.com`.
+Until step 3, customers must send their order via Zalo/email from the confirmation screen.
 
-Before promoting the shop:
-1. **Prices** — none were supplied for retail, so `price: null` and the page says "price confirmed by phone". Enter VND prices (incl. VAT) to show prices and totals.
-2. **1 kg photo** — the 1 kg card uses the 5 kg pack photo, marked "Illustration". Add a real 1 kg photo and set `imageIsIllustration: false`.
-3. **Delivery areas / fees** — placeholder wording in `deliveryAreaVi/En`; confirm.
-4. **Bank account** — fill `shop.bank` to show transfer details after ordering; otherwise the page says you'll send them by phone.
-5. **Legal (Vietnam):** a website that takes orders must be **notified to the Ministry of Industry and Trade** (free, at online.gov.vn) and should then show the MOIT badge. E-commerce rules also expect the seller's full business address on the site, so revisit `showStreetAddress`. Customer data handling falls under **Decree 13/2023 on personal data protection** — have the privacy notice reviewed.
+Still to fill in `config.js → shop`:
+1. **Prices** (`price`, VND incl. VAT) — none supplied; page shows "Giá báo khi gọi" until set. VietQR fills the amount only when prices are set.
+2. **Bank account** (`bank.bankId`, `accountNumber`, `accountName`) — enables the VietQR code.
+3. **1 kg photo** — the 1 kg option uses the 5 kg bag image.
+4. **Legal (Vietnam):** notify the Ministry of Industry and Trade at online.gov.vn (free) before promoting; show the full business address; personal data falls under Decree 13/2023.
 
 ## Deploy (free) — Cloudflare Pages
 Live: https://thienlockhang.pages.dev/ (project name `thienlockhang`, production branch `main`, no build command, output directory `public`). Every push to `main` redeploys.
