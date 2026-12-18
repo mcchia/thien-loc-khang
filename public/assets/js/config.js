@@ -69,9 +69,9 @@ window.TLK_CONFIG = {
 
     currency: "VND",
 
-    // [REVIEW] Retail prices in VND, including VAT. NO prices were supplied for retail,
-    // so they are null: the page then shows "price confirmed by phone" and still accepts orders.
-    // Example: price: 45000
+    // Retail prices in VND, including VAT. Owner decision: prices stay hidden (null), so the page
+    // shows "Giá báo khi gọi" and the price is given on the confirmation call.
+    // To show prices later, set e.g. price: 45000 (VietQR then fills in the amount automatically).
     products: [
       { id: "st25-1kg", nameVi: "Gạo thơm ST25 Lộc Khang — túi 1 kg", nameEn: "Lộc Khang ST25 fragrant rice — 1 kg bag",
         weightKg: 1, price: null, image: "/assets/img/pack-cutout.webp",

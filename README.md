@@ -45,7 +45,7 @@ Single-product page for consumers (Vietnamese default, EN toggle), built around 
 Until step 3, customers must send their order via Zalo/email from the confirmation screen.
 
 Still to fill in `config.js → shop`:
-1. **Prices** (`price`, VND incl. VAT) — none supplied; page shows "Giá báo khi gọi" until set. VietQR fills the amount only when prices are set.
+1. **Prices** — hidden by owner decision; the page shows "Giá báo khi gọi" and VietQR codes carry no amount. Set `price` (VND incl. VAT) to show them later.
 2. **Bank account** (`bank.bankId`, `accountNumber`, `accountName`) — enables the VietQR code.
 3. **1 kg photo** — the 1 kg option uses the 5 kg bag image.
 4. **Legal (Vietnam):** notify the Ministry of Industry and Trade at online.gov.vn (free) before promoting; show the full business address; personal data falls under Decree 13/2023.
