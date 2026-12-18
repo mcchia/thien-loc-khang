@@ -12,7 +12,26 @@
     w1t: "100% ST25 variety", w1p: "The rice variety named World's Best Rice in 2019.",
     w2t: "Long grain, soft rice", w2p: "Lightly fragrant, naturally sweet, stays soft when cool.",
     w3t: "Known origin", w3p: "Lab-tested by VNTEST, with a GS1 barcode you can look up.",
-    jt: "From the field to your kitchen", j1: "Mill among Long An's rice fields", j2: "Milled and optically sorted", j3: "Bagged and delivered to you",
+    n1: "Factory", n2: "Lab tests", n3: "Order", c4: "Lab-tested",
+    fa_k: "Production facility", fa_t: "Modern milling among the rice fields",
+    fa_s: "The rice is milled and packed at a partner mill in Tân Trụ, Long An (now part of Tây Ninh province). The mill's name and address are printed on every bag.",
+    fg1: "The mill among the rice fields", fg2: "Optical colour sorter removes defective grains", fg3: "Bühler milling machine", fg4: "Whitening and polishing line", fg5: "Rice processing line",
+    ff1: "Milled, whitened and polished on Bühler equipment", ff2: "SORTEX optical sorter for even, clean grains", ff3: "Packed in food-grade PE/PP/PA laminated bags",
+    pr_k: "Documents & lab tests", pr_t: "Transparent, parameter by parameter",
+    pr_s: "A sample of Lộc Khang ST25 was tested independently at the VNTEST Institute for Quality Testing and Inspection (report DV141810700/01, 23 May 2025).",
+    lab_t: "Key lab results", ls1: "Whole grain", ls2: "Broken", ls3: "Moisture", ls4: "Protein / 100 g",
+    nd1t: "Mycotoxins", nd1: "Aflatoxin B1, total aflatoxins, ochratoxin A: not detected",
+    nd2t: "Pesticide residues", nd2: "2,4-D, acephate, carbofuran, fenthion, iprodione, methamidophos: not detected",
+    nd3t: "Microbiology", nd3: "E. coli, Salmonella, coliforms, yeasts and moulds: not detected",
+    nd4t: "Heavy metals", nd4: "Cadmium not detected; arsenic and lead: see measured values in the original report",
+    lab_note: "See all 26 parameters in the original report. Results apply to the tested sample.",
+    docs_t: "See the original documents", dc1: "VNTEST lab report – page 1", dc2: "VNTEST lab report – page 2", dc3: "GS1 barcode certificate", dc4: "Product self-declaration",
+    docs_note: "Tap to enlarge. Personal addresses on the documents have been hidden.",
+    vf_t: "Check it's genuine", vf_p: "Scan the QR code with your phone camera, or tap below, to open the product record on GS1 Vietnam (company prefix 8938562986, valid until 20 May 2028).", vf_btn: "Look up on GS1 Vietnam ↗",
+    pf_t: "Product information", pt1: "Ingredient", pv1: "100% ST25 rice", pt2: "Moisture", pt3: "Broken grains", pt4: "Bag sizes", pv4: "1 kg, 5 kg",
+    pt5: "Shelf life", pv5: "12 months from production date", pt6: "Storage", pv6: "Dry, cool, away from sunlight; in a container with a tight lid",
+    pt7: "Responsible company", pv7: "Thiên Lộc Khang Production & Trading Co., Ltd (tax ID 0111026839)", pt8: "Product declaration", pv8: "No. 01/THIENLOCKHANG/2025",
+    ev_k: "Fairs & events", ev_t: "Taste it in person", ev_p: "Thiên Lộc Khang brings ST25 to trade fairs and cooks it at the stand so visitors can taste it.",
     ot: "Order", os: "3 quick steps, under a minute.",
     s1: "Choose your bag", s2: "Delivery details", s3: "Payment",
     f_name: "Full name", f_phone: "Phone number", f_addr: "Delivery address", f_addr_ph: "House no., street, ward, province/city",
@@ -197,6 +216,19 @@
     $("done").hidden = true; form.hidden = false; if (!count()) { qty[PRODUCTS[PRODUCTS.length - 1].id] = 1; } renderBags();
     $("order").scrollIntoView({ behavior: "smooth" });
   });
+
+  /* Lightbox for documents and factory photos */
+  var lb = $("lightbox");
+  function openLb(src, cap) { $("lb-img").src = src; $("lb-img").alt = cap; $("lb-cap").textContent = cap; if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
+  doc.querySelectorAll("[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { openLb(b.getAttribute("data-doc"), b.querySelector("span").textContent); });
+  });
+  doc.querySelectorAll("img[data-zoom]").forEach(function (im) {
+    im.tabIndex = 0; im.setAttribute("role", "button");
+    function go() { var f = im.closest("figure"); openLb(im.currentSrc || im.src, f && f.querySelector("figcaption") ? f.querySelector("figcaption").textContent : im.alt); }
+    im.addEventListener("click", go); im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
 
   /* Sticky mobile bar: show after the hero, hide over the order form */
   var sticky = $("sticky"), hero = doc.querySelector(".hero"), order = $("order");

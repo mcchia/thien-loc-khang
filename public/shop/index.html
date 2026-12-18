@@ -29,6 +29,8 @@
   <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 21h1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 13.5V17a2 2 0 0 1-2 2A14 14 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -37,6 +39,7 @@
     <a class="logo" href="../" aria-label="Thiên Lộc Khang">
       <img src="../assets/img/emblem.png" alt="" width="40" height="28"><span>Thiên Lộc Khang</span>
     </a>
+    <nav class="bar-nav" aria-label="Trang"><a href="#factory" data-i="n1">Nhà máy</a><a href="#proof" data-i="n2">Kiểm nghiệm</a><a href="#order" data-i="n3">Đặt hàng</a></nav>
     <div class="bar-right">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-set-lang="vi" aria-pressed="true">VI</button>
@@ -61,6 +64,7 @@
       <a class="btn btn-lg" href="#order" data-i="cta_now">Đặt hàng ngay</a>
       <ul class="chips">
         <li><svg><use href="#i-award"/></svg><span data-i="c1">Giống gạo ngon nhất thế giới 2019</span></li>
+        <li><svg><use href="#i-lab"/></svg><span data-i="c4">Có phiếu kiểm nghiệm</span></li>
         <li><svg><use href="#i-truck"/></svg><span data-i="c2">Giao tận nhà</span></li>
         <li><svg><use href="#i-cash"/></svg><span data-i="c3">Nhận hàng rồi trả tiền</span></li>
       </ul>
@@ -77,19 +81,106 @@
   <article><span class="ico"><svg><use href="#i-lab"/></svg></span><h2 data-i="w3t">Rõ nguồn gốc</h2><p data-i="w3p">Kiểm nghiệm tại VNTEST, mã vạch GS1 tra cứu được.</p></article>
 </section>
 
-<!-- 3 · TRUST: field → mill → bag -->
-<section class="journey">
+<!-- 3 · FACTORY: real photos of where the rice is milled -->
+<section class="factory" id="factory">
   <div class="wrap">
-    <h2 class="sec-title" data-i="jt">Từ cánh đồng đến bếp nhà bạn</h2>
-    <ol class="farm">
-      <li><img src="../assets/img/facility-aerial.webp" alt="Cánh đồng lúa và nhà máy tại Long An" width="1290" height="955" loading="lazy"><b>01</b><span data-i="j1">Nhà máy giữa đồng lúa Long An</span></li>
-      <li><img src="../assets/img/optical-sorter.webp" alt="Máy bắn màu hạt gạo" width="1280" height="853" loading="lazy"><b>02</b><span data-i="j2">Xay xát, bắn màu chọn hạt</span></li>
-      <li class="farm-pack"><img src="../assets/img/pack-cutout.webp" alt="Túi gạo ST25 Lộc Khang" width="692" height="1101" loading="lazy"><b>03</b><span data-i="j3">Đóng túi, giao đến bạn</span></li>
-    </ol>
+    <p class="kicker-line"><svg><use href="#i-factory"/></svg><span data-i="fa_k">Nhà máy sản xuất</span></p>
+    <h2 class="sec-title" data-i="fa_t">Xay xát hiện đại giữa đồng lúa</h2>
+    <p class="sec-sub" data-i="fa_s">Gạo được xay xát và đóng gói tại nhà máy đối tác ở Tân Trụ, Long An (nay thuộc tỉnh Tây Ninh). Tên và địa chỉ nhà máy được in rõ trên bao bì.</p>
+    <div class="fgal">
+      <figure class="fg-main"><img src="../assets/img/facility-aerial.webp" alt="Ảnh flycam nhà máy giữa cánh đồng lúa" width="1290" height="955" loading="lazy" data-zoom><figcaption data-i="fg1">Toàn cảnh nhà máy giữa cánh đồng lúa</figcaption></figure>
+      <figure><img src="../assets/img/optical-sorter.webp" alt="Máy bắn màu quang học SORTEX" width="1280" height="853" loading="lazy" data-zoom><figcaption data-i="fg2">Máy bắn màu quang học loại bỏ hạt lỗi</figcaption></figure>
+      <figure><img src="../assets/img/mill-1.webp" alt="Máy xay xát Bühler" width="1280" height="853" loading="lazy" data-zoom><figcaption data-i="fg3">Máy xay xát Bühler</figcaption></figure>
+      <figure><img src="../assets/img/mill-2.webp" alt="Dây chuyền xát trắng" width="1280" height="853" loading="lazy" data-zoom><figcaption data-i="fg4">Dây chuyền xát trắng, đánh bóng</figcaption></figure>
+      <figure><img src="../assets/img/mill-3.webp" alt="Dây chuyền chế biến gạo" width="1280" height="853" loading="lazy" data-zoom><figcaption data-i="fg5">Dây chuyền chế biến gạo</figcaption></figure>
+    </div>
+    <ul class="ffacts">
+      <li><svg><use href="#i-grain"/></svg><span data-i="ff1">Xay xát, xát trắng, đánh bóng bằng thiết bị Bühler</span></li>
+      <li><svg><use href="#i-check"/></svg><span data-i="ff2">Máy bắn màu SORTEX chọn hạt đều, loại hạt hư</span></li>
+      <li><svg><use href="#i-shield"/></svg><span data-i="ff3">Đóng túi ghép màng PE/PP/PA đạt chuẩn thực phẩm</span></li>
+    </ul>
   </div>
 </section>
 
-<!-- 4 · ORDER: choose → details → pay -->
+<!-- 4 · PROOF: lab results, certificates, GS1 lookup -->
+<section class="proof" id="proof">
+  <div class="wrap">
+    <p class="kicker-line"><svg><use href="#i-lab"/></svg><span data-i="pr_k">Giấy tờ &amp; kiểm nghiệm</span></p>
+    <h2 class="sec-title" data-i="pr_t">Minh bạch từng chỉ tiêu</h2>
+    <p class="sec-sub" data-i="pr_s">Mẫu gạo ST25 Lộc Khang được kiểm nghiệm độc lập tại Viện Kiểm nghiệm và Kiểm định Chất lượng VNTEST (phiếu số DV141810700/01, ngày 23/05/2025).</p>
+
+    <div class="proof-grid">
+      <div class="lab">
+        <h3 data-i="lab_t">Kết quả kiểm nghiệm nổi bật</h3>
+        <div class="lab-stats">
+          <div><b>98,5%</b><span data-i="ls1">Hạt nguyên</span></div>
+          <div><b>1,5%</b><span data-i="ls2">Tấm</span></div>
+          <div><b>11,6%</b><span data-i="ls3">Độ ẩm</span></div>
+          <div><b>7,07 g</b><span data-i="ls4">Protein / 100 g</span></div>
+        </div>
+        <ul class="lab-nd">
+          <li><svg><use href="#i-check"/></svg><span><b data-i="nd1t">Độc tố nấm mốc</b> <span data-i="nd1">Aflatoxin B1, Aflatoxin tổng, Ochratoxin A: không phát hiện</span></span></li>
+          <li><svg><use href="#i-check"/></svg><span><b data-i="nd2t">Thuốc bảo vệ thực vật</b> <span data-i="nd2">2,4-D, Acephate, Carbofuran, Fenthion, Iprodione, Methamidophos: không phát hiện</span></span></li>
+          <li><svg><use href="#i-check"/></svg><span><b data-i="nd3t">Vi sinh vật</b> <span data-i="nd3">E. coli, Salmonella, Coliforms, nấm men – nấm mốc: không phát hiện</span></span></li>
+          <li><svg><use href="#i-check"/></svg><span><b data-i="nd4t">Kim loại nặng</b> <span data-i="nd4">Cadimi không phát hiện; Asen, Chì: xem giá trị đo trong phiếu gốc</span></span></li>
+        </ul>
+        <p class="fine" data-i="lab_note">Xem đủ 26 chỉ tiêu trong phiếu gốc. Kết quả áp dụng cho mẫu được thử nghiệm.</p>
+      </div>
+
+      <div class="docs">
+        <h3 data-i="docs_t">Xem giấy tờ gốc</h3>
+        <div class="doc-grid">
+          <button type="button" class="doc" data-doc="../assets/img/docs/doc-lab-report-1.webp" data-cap="dc1"><img src="../assets/img/docs/doc-lab-report-1-thumb.webp" alt="" width="360" height="511" loading="lazy"><span data-i="dc1">Phiếu kiểm nghiệm VNTEST – trang 1</span></button>
+          <button type="button" class="doc" data-doc="../assets/img/docs/doc-lab-report-2.webp" data-cap="dc2"><img src="../assets/img/docs/doc-lab-report-2-thumb.webp" alt="" width="360" height="511" loading="lazy"><span data-i="dc2">Phiếu kiểm nghiệm VNTEST – trang 2</span></button>
+          <button type="button" class="doc" data-doc="../assets/img/docs/doc-gs1-certificate.webp" data-cap="dc3"><img src="../assets/img/docs/doc-gs1-certificate-thumb.webp" alt="" width="360" height="466" loading="lazy"><span data-i="dc3">Chứng nhận mã số mã vạch GS1</span></button>
+          <button type="button" class="doc" data-doc="../assets/img/docs/doc-self-declaration.webp" data-cap="dc4"><img src="../assets/img/docs/doc-self-declaration-thumb.webp" alt="" width="360" height="466" loading="lazy"><span data-i="dc4">Bản tự công bố sản phẩm</span></button>
+        </div>
+        <p class="fine" data-i="docs_note">Bấm để xem ảnh lớn. Địa chỉ cá nhân trên giấy tờ đã được che.</p>
+      </div>
+    </div>
+
+    <div class="verify">
+      <img src="../assets/img/gs1-qr.webp" alt="Mã QR xác thực GS1 của gạo ST25 Lộc Khang" width="600" height="600" loading="lazy">
+      <div>
+        <h3 data-i="vf_t">Tự kiểm tra hàng thật</h3>
+        <p data-i="vf_p">Quét mã QR bằng camera điện thoại hoặc bấm nút bên dưới để mở hồ sơ sản phẩm trên hệ thống GS1 Việt Nam (mã doanh nghiệp 8938562986, hiệu lực đến 20/05/2028).</p>
+        <a class="btn btn-line" href="https://verify.gs1.gov.vn/01/08938562986017" target="_blank" rel="noopener" data-i="vf_btn">Tra cứu trên GS1 Việt Nam ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PRODUCT FACTS: what is printed on the bag -->
+<section class="facts-sec wrap">
+  <div class="pack-col"><img src="../assets/img/pack-cutout.webp" alt="Bao bì gạo thơm ST25 Lộc Khang" width="692" height="1101" loading="lazy"></div>
+  <div>
+    <h2 class="sec-title left" data-i="pf_t">Thông tin sản phẩm</h2>
+    <table class="ptable">
+      <tr><th data-i="pt1">Thành phần</th><td data-i="pv1">100% gạo ST25</td></tr>
+      <tr><th data-i="pt2">Độ ẩm</th><td>≤ 14,5%</td></tr>
+      <tr><th data-i="pt3">Tỷ lệ tấm</th><td>≤ 5%</td></tr>
+      <tr><th data-i="pt4">Quy cách</th><td data-i="pv4">Túi 1 kg, túi 5 kg</td></tr>
+      <tr><th data-i="pt5">Hạn sử dụng</th><td data-i="pv5">12 tháng kể từ ngày sản xuất</td></tr>
+      <tr><th data-i="pt6">Bảo quản</th><td data-i="pv6">Nơi khô ráo, thoáng mát, tránh ánh nắng; đựng trong thùng có nắp kín</td></tr>
+      <tr><th data-i="pt7">Chịu trách nhiệm</th><td data-i="pv7">Công ty TNHH SX &amp; TM Thiên Lộc Khang (MST 0111026839)</td></tr>
+      <tr><th data-i="pt8">Công bố sản phẩm</th><td data-i="pv8">Số 01/THIENLOCKHANG/2025</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 6 · SOCIAL PROOF: trade fair -->
+<section class="fair">
+  <div class="wrap fair-in">
+    <div>
+      <p class="kicker-line light"><svg><use href="#i-award"/></svg><span data-i="ev_k">Hội chợ &amp; sự kiện</span></p>
+      <h2 data-i="ev_t">Mời khách nếm thử tận nơi</h2>
+      <p data-i="ev_p">Thiên Lộc Khang mang gạo ST25 đến các hội chợ, nấu cơm mời khách thử ngay tại gian hàng.</p>
+    </div>
+    <video controls playsinline preload="none" poster="../assets/img/event-poster.jpg" aria-label="Gian hàng Thiên Lộc Khang tại hội chợ"><source src="../assets/video/event.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<!-- 7 · ORDER: choose → details → pay -->
 <section class="order" id="order">
   <div class="wrap order-in">
     <h2 class="sec-title" data-i="ot">Đặt hàng</h2>
@@ -183,6 +274,8 @@
   <div><small data-i="st_from">Gạo thơm ST25</small><b id="sticky-price"></b></div>
   <a class="btn" href="#order" tabindex="-1" data-i="cta">Đặt hàng</a>
 </div>
+
+<dialog id="lightbox" class="lightbox" aria-label="Xem ảnh"><form method="dialog"><button class="lb-close" aria-label="Đóng">×</button></form><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
 
 <dialog id="privacy" aria-labelledby="pv-t">
   <h2 id="pv-t" data-i="pv_t">Chính sách bảo mật</h2>
