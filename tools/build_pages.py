@@ -586,6 +586,18 @@ def render(t):
     return out
 
 
+def stamp_assets(path):
+    """Add ?v=<content hash> to CSS/JS links so browsers never mix old and new files."""
+    import hashlib, re
+    html = path.read_text(encoding="utf-8")
+    def repl(m):
+        f = ROOT / "assets" / m.group(2)
+        v = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+        return m.group(1) + "assets/" + m.group(2) + "?v=" + v
+    html = re.sub(r'((?:\.\./|/)?)assets/((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?', repl, html)
+    path.write_text(html, encoding="utf-8")
+
+
 if __name__ == "__main__":
     missing = set(VI) ^ set(EN)
     if missing:
@@ -593,4 +605,6 @@ if __name__ == "__main__":
     (ROOT / "index.html").write_text(render(VI), encoding="utf-8")
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(render(EN), encoding="utf-8")
-    print("Built public/index.html (VI) and public/en/index.html (EN)")
+    for page in ("index.html", "en/index.html", "shop/index.html"):
+        stamp_assets(ROOT / page)
+    print("Built public/index.html (VI) and public/en/index.html (EN); asset versions stamped")
