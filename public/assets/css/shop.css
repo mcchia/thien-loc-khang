@@ -258,3 +258,10 @@ dialog p{margin-bottom:12px;color:var(--muted)}
   .ptable th{width:42%}
   .ptable th,.ptable td{padding:10px 12px}
 }
+
+/* award source toggle */
+.src{margin-top:8px;font-size:.82rem}
+.src summary{cursor:pointer;font-weight:600;color:var(--leaf);list-style:none;display:inline}
+.src summary::-webkit-details-marker{display:none}
+.src summary::after{content:" ▾"}.src[open] summary::after{content:" ▴"}
+.src a{display:block;margin-top:4px;color:inherit;text-decoration:underline}

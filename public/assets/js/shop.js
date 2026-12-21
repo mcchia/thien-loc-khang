@@ -32,7 +32,7 @@
 
   /* Cart: quantity per bag */
   var qty = {};
-  PRODUCTS.forEach(function (p, i) { qty[p.id] = i === PRODUCTS.length - 1 ? 1 : 0; }); // pre-select 1 × largest bag
+  PRODUCTS.forEach(function (p) { qty[p.id] = 0; }); // nothing pre-selected: the customer chooses
 
   function heroPrices() {
     if (!PRODUCTS.some(priced)) {
@@ -73,12 +73,6 @@
     renderBags();
     var again = $("bags").querySelector('[data-id="' + id + '"] [data-step="' + b.getAttribute("data-step") + '"]');
     if (again && !again.disabled) again.focus();
-  });
-  // tapping the bag card itself adds one
-  $("bags").addEventListener("click", function (e) {
-    if (e.target.closest(".stepper")) return;
-    var card = e.target.closest(".bag"); if (!card) return;
-    var id = card.getAttribute("data-id"); if (!qty[id]) { qty[id] = 1; renderBags(); }
   });
 
   /* Page is Vietnamese-only (domestic retail: COD, Zalo, VietQR) */
@@ -150,7 +144,7 @@
     if (window.gtag) window.gtag("event", "purchase", { transaction_id: o.code });
   }
   $("again").addEventListener("click", function () {
-    $("done").hidden = true; form.hidden = false; if (!count()) { qty[PRODUCTS[PRODUCTS.length - 1].id] = 1; } renderBags();
+    $("done").hidden = true; form.hidden = false; renderBags();
     $("order").scrollIntoView({ behavior: "smooth" });
   });
 
