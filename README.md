@@ -9,13 +9,15 @@ public/index.html        Company page, Vietnamese   (https://thienlockhang.pages
 public/en/index.html     Company page, English      (https://thienlockhang.pages.dev/en/)
 public/shop/index.html   Retail order page, Vietnamese only (domestic COD / Zalo / VietQR)
 tools/build_pages.py     ★ wording of both company pages (VI and EN lists) + shared layout
+tools/qc_copy.py         copy check (no English in VI, no banned/unverifiable claims, VN number format)
+docs/COPY_REVIEW.md      all page text in one table, ready to paste into ChatGPT or give to an editor
 public/assets/js/config.js ★ owner settings: contact, form endpoint, feature flags, indexing
 public/assets/css/styles.css  company page design      public/assets/css/shop.css  shop design
 public/assets/js/main.js  company page behaviour       public/assets/js/shop.js    shop behaviour
 ```
 
 **Changing company-page text:** edit the VI and/or EN list in `tools/build_pages.py`, run
-`python3 tools/build_pages.py`, and commit. Do not edit `public/index.html` or `public/en/index.html` by hand
+`python3 tools/build_pages.py` and `python3 tools/qc_copy.py`, then commit. Do not edit `public/index.html` or `public/en/index.html` by hand
 (they are regenerated).
 
 Preview locally: `python3 -m http.server` inside `public/`.
@@ -26,23 +28,23 @@ Preview locally: `python3 -m http.server` inside `public/`.
 1. **Indexing is OFF** (`noindex`). Set `allowIndexing: true` in `config.js` after review, and add the site to the sitemap if wanted.
 2. **Enquiry form** — set `form.endpoint` (Formspree / Getform / Basin). Until then the form opens the visitor's email client.
 3. **Contact details** — set to linhnhk514@gmail.com / +84 983 050 104 (confirmed). A company-domain email would look more credible; add WhatsApp in `config.js` if used.
-4. **Address** — the registered office looks residential, so only "Hanoi, Vietnam" is shown. Switch on `showStreetAddress` only if it is a genuine business premises.
+4. **Company details** — the company pages show only the company name: no tax code, address or founding year (owner decision). The registered address is deliberately not stored in `config.js` (the file is public). The /shop/ page keeps MST + city because Decree 52/2013 requires seller identification on a selling website.
 5. **Food-safety certificate** 129/2023/NNPTNT-LAN (14 Jul 2023) is hidden: such certificates are usually valid 3 years, so it may have expired. Confirm before enabling `showFoodSafetyCert`.
 6. **Production partner** — copy says rice is milled at a *contracted partner facility in Long An*, as stated on the product declaration (manufacturer: V.S Thiên Lộc Phú Co., Ltd). Confirm the aerial/machinery photos show that facility, and decide whether to name it.
 7. **ST25 name** — owner confirmed the ST25 name will be used. The "World's Best Rice 2019" line refers to the *variety*, not to a Thiên Lộc Khang award.
 8. **Lab report** — the figures come from one 500 g sample (VNTEST, May 2025). Replace with a current report if you have one.
-9. **Jasmine 5 % spec** — copied from the English quotation template; confirm it is an active offer. Price, payment terms, MOQ and Incoterm/port were deliberately **not** published.
+9. **One product only** — every document (bag, lab report, self-declaration, GS1) covers *Gạo thơm ST25 Lộc Khang*. The "Jasmine 5 %" line existed only in an unfilled quotation template, so it was removed. Add another product only with its own documents.
 10. **Tết gift sets** — the 1 kg pack is confirmed. The catalogue publisher is not named; ask them before listing as a partner.
-11. **Event video** — now only on /shop/ (removed from the B2B page per the content review). Photo/video are from 24 Nov 2026 with no event name/organiser; add it, and confirm the people shown agree to appear.
+11. **People in photos** — the about, solutions, FAQ and contact sections use the trade-fair photo/video frames of 24 Nov 2026 (`booth-*.webp`). Confirm the people shown agree to appear.
 12. **No downloads** — the site offers "Contact us" only; the "Hồ sơ TLK" PDF contains personal ID numbers and must never be published.
-13. **Vietnamese copy** was rewritten after the content review (7-section structure, B2B tone). The privacy notice is final wording for the site, but a legal check against Decree 13/2023 is still recommended. Also confirm the 5% jasmine product (variety, specification, positioning against ST25).
+13. **Vietnamese copy** was rewritten after the content review (8 sections, each with a photo: hero, product, about, mill, lab tests and food safety, supply solutions, process + FAQ, contact). The privacy notice is final wording for the site, but a legal check against Decree 13/2023 is still recommended.
 
 ## Deliberately not on the site
 Prices, payment terms, quotation numbers, director/shareholder names and ID numbers, residential addresses, capital structure, customer names, and any claim of export history, certifications (BRC, ISO, HACCP, GlobalG.A.P., organic), capacity or testimonials — none are supported by the supplied files.
 The company was registered in April 2025, so the site speaks of documentation and responsiveness rather than "years of experience".
 
 ## B2C landing page — `/shop/`
-Single-product page for consumers (Vietnamese default, EN toggle), built around the journey in `docs/customer-journey.md`: hook → reasons → trust → 3-step order → confirmation. COD or **VietQR** bank transfer; nothing is charged online.
+Single-product page for consumers (Vietnamese only), built around the journey in `docs/customer-journey.md`: hook → reasons → trust → 3-step order → confirmation. COD or **VietQR** bank transfer; nothing is charged online.
 
 **Orders → Google Sheet + email (free):**
 1. The sheet **"Thiên Lộc Khang — Đơn hàng online"** already exists in the owner's Google Drive (headers, status dropdown).

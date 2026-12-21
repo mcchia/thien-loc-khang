@@ -29,8 +29,9 @@ window.TLK_CONFIG = {
     // (floor / alley / lane). It is therefore HIDDEN by default.
     // [REVIEW] Set showStreetAddress to true only if it is a real, public business premises.
     showStreetAddress: false,
-    streetAddressEn: "3rd Floor, No. 29C, Alley 58, Lane 23, Tran Binh Street, Mai Dich Ward, Cau Giay District, Hanoi, Vietnam",
-    streetAddressVi: "Tầng 3, số 29C, ngõ 58, ngách 23, đường Trần Bình, phường Mai Dịch, quận Cầu Giấy, Hà Nội"
+    // The full address is deliberately NOT stored here: this file is public. Fill in only a business premises.
+    streetAddressEn: "",
+    streetAddressVi: ""
   },
 
   // Enquiry form.
@@ -48,10 +49,9 @@ window.TLK_CONFIG = {
     showLabResults: true,
     // Food-safety eligibility certificate quoted in the self-declaration (No. 129/2023/NNPTNT-LAN, issued 14 Jul 2023).
     // [REVIEW] Typically valid 3 years -> may have expired in Jul 2026. Hidden until you confirm it is current.
-    showFoodSafetyCert: false,
-    // Reference export specification taken from the English quotation template (Jasmine 5 % broken).
-    // [REVIEW] Confirm the variety, the figures and how it is positioned against ST25.
-    showJasmineSpec: true
+    showFoodSafetyCert: false
+    // Note: only ST25 is documented (bag, lab report, self-declaration, GS1). The "Jasmine 5%" line in the
+    // unfilled quotation template was removed from the site. Add a second product only with its own documents.
   },
 
   // ---------------------------------------------------------------
