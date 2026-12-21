@@ -211,7 +211,7 @@ dialog p{margin-bottom:12px;color:var(--muted)}
 .lab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .lab-stats div{background:#fff;border-radius:12px;padding:12px 8px;text-align:center;border:1px solid var(--line)}
 .lab-stats b{display:block;font-size:1.35rem;font-weight:800;color:var(--leaf)}
-.lab-stats span{font-size:.78rem;color:var(--muted)}
+.lab-stats span{display:block;font-size:.78rem;line-height:1.35;margin-top:4px;color:var(--muted)}
 .lab-nd{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .lab-nd li{display:flex;gap:10px;font-size:.9rem;color:var(--muted);line-height:1.45}
 .lab-nd svg{color:#fff;background:var(--leaf);border-radius:50%;padding:3px;font-size:1.15rem;margin-top:1px}
