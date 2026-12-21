@@ -49,10 +49,9 @@ window.TLK_CONFIG = {
     // Food-safety eligibility certificate quoted in the self-declaration (No. 129/2023/NNPTNT-LAN, issued 14 Jul 2023).
     // [REVIEW] Typically valid 3 years -> may have expired in Jul 2026. Hidden until you confirm it is current.
     showFoodSafetyCert: false,
-    // Indicative export specification taken from the English quotation template (Jasmine 5 % broken).
-    showJasmineSpec: true,
-    // Event section (photo + video from 24 Nov 2026; event name/organiser not stated in the files).
-    showEvents: true
+    // Reference export specification taken from the English quotation template (Jasmine 5 % broken).
+    // [REVIEW] Confirm the variety, the figures and how it is positioned against ST25.
+    showJasmineSpec: true
   },
 
   // ---------------------------------------------------------------

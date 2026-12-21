@@ -22,7 +22,7 @@
   /* ---------- Feature flags ---------- */
   doc.querySelectorAll("[data-flag]").forEach(function (el) {
     var f = el.getAttribute("data-flag");
-    if (CFG.flags && CFG.flags[f] === false) el.hidden = true;
+    if (CFG.flags && CFG.flags[f] === false) { if (el.tagName === "OPTION") el.remove(); else el.hidden = true; }
   });
   /* Street address (hidden by default) */
   var addrEl = doc.getElementById("addr");
@@ -51,8 +51,8 @@
   phNodes.forEach(function (n) { n._en = n.getAttribute("placeholder"); });
   var metaDesc = doc.querySelector('meta[name="description"]');
   var enTitle = doc.title, enDesc = metaDesc.getAttribute("content");
-  var viTitle = "Thiên Lộc Khang — Nhà cung cấp gạo ST25 Việt Nam | Gạo chất lượng cho đối tác B2B";
-  var viDesc = "Thiên Lộc Khang cung cấp gạo thơm ST25 Việt Nam cho nhà nhập khẩu, nhà phân phối, hệ thống bán lẻ, doanh nghiệp dịch vụ thực phẩm và khách hàng doanh nghiệp. Yêu cầu báo giá hoặc mẫu thử.";
+  var viTitle = "Thiên Lộc Khang | Cung ứng gạo thơm ST25 cho đối tác B2B";
+  var viDesc = "Cung ứng gạo thơm ST25 và gạo phục vụ xuất khẩu với chất lượng được kiểm chứng, quy cách linh hoạt cho đối tác trong nước và quốc tế.";
 
   function setLang(lang, persist) {
     if (lang !== "vi") lang = "en";
@@ -106,13 +106,17 @@
     rev.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- Enquiry buttons pre-select form type/product ---------- */
+  /* ---------- CTA buttons pre-select the request type / product ---------- */
   var typeSel = doc.getElementById("f-type"), prodSel = doc.getElementById("f-product");
+  var quoteExtra = doc.getElementById("quote-extra");
+  function syncType() { quoteExtra.hidden = typeSel.value !== "quotation"; }
+  typeSel.addEventListener("change", syncType); syncType();
   doc.querySelectorAll("[data-enquiry]").forEach(function (a) {
     a.addEventListener("click", function () {
       typeSel.value = a.getAttribute("data-enquiry");
       var p = a.getAttribute("data-product");
       if (p) prodSel.value = p;
+      syncType();
     });
   });
 
@@ -128,18 +132,19 @@
       if (f.type === "email" && f.value && !/^\S+@\S+\.\S+$/.test(f.value)) bad = true;
       f.classList.toggle("invalid", bad); if (bad) ok = false;
     });
-    if (!ok) { setMsg(t("msg_required", "Please complete the required fields and accept the consent box."), "err"); return; }
+    if (!ok) { setMsg(t("msg_required", "Please complete the required fields and tick the consent box."), "err"); return; }
 
     var data = {}; new FormData(form).forEach(function (v, k) { if (k !== "website") data[k] = v; });
     data.language = root.lang;
     var typeLabel = typeSel.options[typeSel.selectedIndex].text;
     var subject = (CFG.form && CFG.form.subjectPrefix || "") + " " + typeLabel + " — " + data.company;
+    if (quoteExtra.hidden) { delete data.volume; delete data.destination; }
+    var prodLabel = prodSel.value ? prodSel.options[prodSel.selectedIndex].text : "-";
     var body = [
-      "Enquiry type: " + typeLabel, "Product: " + data.product, "",
+      "Request: " + typeLabel, "Product: " + prodLabel, "",
       "Name: " + data.name, "Company: " + data.company, "Email: " + data.email, "Phone: " + (data.phone || "-"),
-      "Country: " + data.country, "Business type: " + (data.business || "-"),
       "Estimated volume: " + (data.volume || "-"), "Destination: " + (data.destination || "-"), "",
-      "Requirements:", data.message || "-"
+      "Request details:", data.message || "-"
     ].join("\n");
 
     var endpoint = CFG.form && CFG.form.endpoint;
@@ -147,10 +152,10 @@
       setMsg(t("msg_sending", "Sending…"));
       data._subject = subject;
       fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); setMsg(t("msg_ok", "Thank you. We have received your enquiry and will reply shortly."), "ok"); form.reset(); })
-        .catch(function () { setMsg(t("msg_err", "Sorry, your message could not be sent. Please email us directly."), "err"); });
+        .then(function (r) { if (!r.ok) throw new Error(r.status); setMsg(t("msg_ok", "Thank you. Thiên Lộc Khang has received your request and will reply shortly."), "ok"); form.reset(); syncType(); })
+        .catch(function () { setMsg(t("msg_err", "Your request could not be sent. Please email Thiên Lộc Khang directly."), "err"); });
     } else {
-      setMsg(t("msg_mailto", "Opening your email application to complete the enquiry…"), "ok");
+      setMsg(t("msg_mailto", "Opening your email application to complete the request…"), "ok");
       location.href = "mailto:" + get("contact.email") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
   });
@@ -160,5 +165,22 @@
   doc.getElementById("privacy-open").addEventListener("click", function () {
     if (pv.showModal) pv.showModal(); else pv.setAttribute("open", "");
   });
+  /* ---------- Document / photo viewer ---------- */
+  var lb = doc.getElementById("lightbox"), lbImg = doc.getElementById("lb-img"), lbCap = doc.getElementById("lb-cap");
+  function openLb(src, cap) {
+    lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap;
+    if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+  }
+  doc.querySelectorAll("[data-doc]").forEach(function (b) {
+    b.addEventListener("click", function () { openLb(b.getAttribute("data-doc"), b.querySelector("span").textContent); });
+  });
+  doc.querySelectorAll("img[data-zoom]").forEach(function (im) {
+    im.tabIndex = 0; im.setAttribute("role", "button");
+    function go() { var fc = im.parentNode.querySelector("figcaption"); openLb(im.currentSrc || im.src, fc ? fc.textContent : im.alt); }
+    im.addEventListener("click", go);
+    im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+
   doc.getElementById("year").textContent = new Date().getFullYear();
 })();

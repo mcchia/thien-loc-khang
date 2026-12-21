@@ -27,9 +27,9 @@ Preview locally: `python3 -m http.server` in this folder.
 8. **Lab report** — the figures come from one 500 g sample (VNTEST, May 2025). Replace with a current report if you have one.
 9. **Jasmine 5 % spec** — copied from the English quotation template; confirm it is an active offer. Price, payment terms, MOQ and Incoterm/port were deliberately **not** published.
 10. **Tết gift sets** — the 1 kg pack is confirmed. The catalogue publisher is not named; ask them before listing as a partner.
-11. **Event section** — photo/video are from 24 Nov 2026 with no event name/organiser; add it, and confirm the people shown agree to appear.
+11. **Event video** — now only on /shop/ (removed from the B2B page per the content review). Photo/video are from 24 Nov 2026 with no event name/organiser; add it, and confirm the people shown agree to appear.
 12. **No downloads** — the site offers "Contact us" only; the "Hồ sơ TLK" PDF contains personal ID numbers and must never be published.
-13. **Vietnamese copy** and the **privacy notice** are drafts: please have a native sales lead and a lawyer proofread them.
+13. **Vietnamese copy** was rewritten after the content review (7-section structure, B2B tone). The privacy notice is final wording for the site, but a legal check against Decree 13/2023 is still recommended. Also confirm the 5% jasmine product (variety, specification, positioning against ST25).
 
 ## Deliberately not on the site
 Prices, payment terms, quotation numbers, director/shareholder names and ID numbers, residential addresses, capital structure, customer names, and any claim of export history, certifications (BRC, ISO, HACCP, GlobalG.A.P., organic), capacity or testimonials — none are supported by the supplied files.
