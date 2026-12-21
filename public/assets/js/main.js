@@ -44,6 +44,8 @@
   /* CTA buttons pre-select the request type and product */
   var form = $("enquiry-form"), typeSel = $("f-type"), prodSel = $("f-product"), extra = $("quote-extra");
   function syncType() { extra.hidden = typeSel.value !== "quotation"; }
+  var pre = new URLSearchParams(location.search).get("enquiry");   // links from /shop/: ?enquiry=quotation|samples
+  if (pre && typeSel.querySelector('option[value="' + pre + '"]')) typeSel.value = pre;
   typeSel.addEventListener("change", syncType); syncType();
   doc.querySelectorAll("[data-enquiry]").forEach(function (a) {
     a.addEventListener("click", function () {

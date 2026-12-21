@@ -50,11 +50,13 @@ Single-product page for consumers (Vietnamese only), built around the journey in
 1. The sheet **"Thiên Lộc Khang — Đơn hàng online"** already exists in the owner's Google Drive (headers, status dropdown).
 2. Open it → Extensions → Apps Script → paste `apps-script/Code.gs` → Deploy → New deployment → Web app (Execute as: Me, Access: Anyone) → copy the `/exec` URL.
 3. Put that URL in `public/assets/js/config.js → shop.orderEndpoint`. Every order then becomes a row and an email to `linhnhk514@gmail.com`.
+4. **WhatsApp alert (free, optional):** get a CallMeBot apikey for WhatsApp 0983 050 104 (steps at the top of `apps-script/Code.gs`), save it as Script property `CALLMEBOT_APIKEY`, run `testWhatsApp` once.
 Until step 3, customers must send their order via Zalo/email from the confirmation screen.
 
 Still to fill in `config.js → shop`:
 1. **Prices** — hidden by owner decision; the page shows "Giá báo khi gọi" and VietQR codes carry no amount. Set `price` (VND incl. VAT) to show them later.
-2. **Bank account** (`bank.bankId`, `accountNumber`, `accountName`) — enables the VietQR code.
+2. **Bank account** — TPBank 10002336645 (NGO HOANG KHANH LINH), from the owner's QR. The page builds a VietQR code with the order code as transfer note and falls back to the owner's static QR (`img/qr-tpbank.webp`) if vietqr.io is down. A company account would look more trustworthy.
+   **Shop hotline / Zalo:** 0862 598 768 (`shop.phoneDisplay`, `shop.zalo`); the company pages keep 0983 050 104.
 3. **1 kg photo** — the 1 kg option uses the 5 kg bag image.
 4. **Legal (Vietnam):** notify the Ministry of Industry and Trade at online.gov.vn (free) before promoting; show the full business address; personal data falls under Decree 13/2023.
 

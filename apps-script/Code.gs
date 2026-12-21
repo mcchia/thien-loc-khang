@@ -10,12 +10,22 @@
  *      Execute as: Me      Who has access: Anyone
  *    Click Deploy, allow the permissions Google asks for, and copy the "Web app URL" (ends in /exec).
  * 4. Paste that URL into public/assets/js/config.js → shop.orderEndpoint (or send it to Claude).
+ *
+ * WHATSAPP NOTIFICATION (free, via CallMeBot — optional):
+ * a. On the phone with WhatsApp number 0983 050 104, follow the steps on
+ *    callmebot.com → "Free WhatsApp API" (add their number to contacts and send the activation message).
+ *    CallMeBot replies with your personal apikey.
+ * b. In Apps Script: Project Settings (gear) → Script properties → Add property
+ *      Property: CALLMEBOT_APIKEY     Value: <the apikey you received>
+ *    (The key is kept there, not in this code, so it never ends up on the website.)
+ * c. Run the function testWhatsApp once from the editor to check that a message arrives.
  * If you edit this code later: Deploy → Manage deployments → Edit → Version: New version → Deploy.
  */
 
 var SHEET_ID     = '1kt1VoGE3U1CIFqQwV0T0lbg56RG-eKd5W8vjGD_6XLs';
 var SHEET_NAME   = 'Đơn hàng';
 var NOTIFY_EMAIL = 'linhnhk514@gmail.com';   // who gets an email for every new order ('' = no email)
+var WHATSAPP_TO  = '84983050104';            // WhatsApp number for order alerts (international format, digits only)
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -61,6 +71,14 @@ function doPost(e) {
         ].join('\n')
       });
     }
+    notifyWhatsApp_([
+      'Đơn mới ' + d.code,
+      clean_(d.name) + ' - ' + clean_(d.phone),
+      clean_(d.address),
+      'Túi 1 kg: ' + (Number(d.qty1) || 0) + ', túi 5 kg: ' + (Number(d.qty5) || 0),
+      'Thanh toán: ' + (d.payment === 'bank' ? 'Chuyển khoản' : 'COD'),
+      d.note ? 'Ghi chú: ' + clean_(d.note) : ''
+    ].filter(String).join('\n'));
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -68,6 +86,17 @@ function doPost(e) {
     lock.releaseLock();
   }
 }
+
+// WhatsApp alert through CallMeBot. Never blocks the order: a failure is only logged.
+function notifyWhatsApp_(text) {
+  var key = PropertiesService.getScriptProperties().getProperty('CALLMEBOT_APIKEY');
+  if (!key || !WHATSAPP_TO) return;
+  try {
+    UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone=' + WHATSAPP_TO +
+      '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(key), { muteHttpExceptions: true });
+  } catch (err) { console.log('WhatsApp alert failed: ' + err); }
+}
+function testWhatsApp() { notifyWhatsApp_('Thử thông báo đơn hàng từ website Thiên Lộc Khang'); }
 
 function doGet() { return json_({ ok: true, service: 'TLK orders' }); }
 

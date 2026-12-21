@@ -6,7 +6,7 @@
 
   var DYN = {
     vi: { bag: "Túi", tbc: "Giá báo khi gọi", per: "/kg", from: "từ", tbc_total: "Báo khi gọi", err_bag: "Bạn chưa chọn túi gạo nào.", err_fields: "Vui lòng điền họ tên, số điện thoại và địa chỉ.",
-      err_phone: "Số điện thoại chưa đúng, ví dụ 0983 050 104.", sending: "Đang gửi đơn…", err_send: "Mạng chậm, chưa gửi được. Bạn có thể gửi đơn qua Zalo bên dưới.",
+      err_phone: "Số điện thoại chưa đúng, ví dụ 0912 345 678.", sending: "Đang gửi đơn…", err_send: "Mạng chậm, chưa gửi được. Bạn có thể gửi đơn qua Zalo bên dưới.",
       qr: "Quét mã để chuyển {amt}. Nội dung: {code}. Nên chuyển sau khi chúng tôi gọi xác nhận phí giao hàng.", qr_noamt: "Quét mã để chuyển khoản, nhập số tiền sau khi chúng tôi gọi xác nhận. Nội dung: {code}.",
       bank_tbc: "Chúng tôi sẽ gửi thông tin chuyển khoản khi gọi xác nhận đơn.", title: "Gạo thơm ST25 Lộc Khang — Đặt hàng giao tận nhà" }
   };
@@ -134,7 +134,9 @@
       if (bank.bankId && bank.accountNumber) {
         var url = "https://img.vietqr.io/image/" + encodeURIComponent(bank.bankId) + "-" + encodeURIComponent(bank.accountNumber) + "-compact2.png?addInfo=" +
           encodeURIComponent(o.code) + "&accountName=" + encodeURIComponent(bank.accountName || "") + (o.subtotal ? "&amount=" + o.subtotal : "");
-        $("d-qr-img").src = url; $("d-qr-img").hidden = false;
+        var img = $("d-qr-img");
+        img.onerror = function () { img.onerror = null; if (bank.qrImage) img.src = ".." + bank.qrImage; };
+        img.src = url; img.hidden = false;
         $("d-qr-text").textContent = (o.subtotal ? d("qr") : d("qr_noamt")).replace("{amt}", o.subtotal ? money(o.subtotal) : "").replace("{code}", o.code);
       } else { $("d-qr-img").hidden = true; $("d-qr-text").textContent = d("bank_tbc"); }
     }

@@ -103,9 +103,9 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `st3l` | Độ ẩm | Moisture |
 | `st4` | 7,07 g | 7.07 g |
 | `st4l` | Chất đạm / 100 g | Protein / 100 g |
-| `nd1` | Sạch độc tố vi nấm (aflatoxin, ochratoxin A) | Free from mycotoxins (aflatoxins, ochratoxin A) |
-| `nd2` | Sạch dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm | Free from residues of the 6 pesticides tested |
-| `nd3` | Sạch vi khuẩn gây bệnh (E. coli, Salmonella) | Free from pathogenic bacteria (E. coli, Salmonella) |
+| `nd1` | Không độc tố vi nấm (aflatoxin, ochratoxin A) | No mycotoxins (aflatoxins, ochratoxin A) |
+| `nd2` | Không dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm | No residues of the 6 pesticides tested |
+| `nd3` | Không vi khuẩn gây bệnh (E. coli, Salmonella) | No pathogenic bacteria (E. coli, Salmonella) |
 | `lab_note` | Kết quả áp dụng cho mẫu được thử nghiệm. Xem đủ 26 chỉ tiêu trong phiếu gốc. | Results apply to the tested sample. All 26 parameters are in the original report. |
 | `docs_t` | Hồ sơ gốc | Original documents |
 | `docs_hint` | Bấm vào giấy tờ để xem lớn. Địa chỉ cá nhân đã được che. | Click a document to enlarge (documents are in Vietnamese). Personal addresses are blurred. |
