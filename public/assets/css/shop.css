@@ -33,9 +33,6 @@ svg{width:1em;height:1em;flex:none}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--paddy);font-size:1.05rem;white-space:nowrap}
 .logo img{height:28px;width:auto}
 .bar-right{display:flex;align-items:center;gap:10px}
-.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:none;font:700 .74rem var(--font);padding:.55em .75em;color:var(--muted);cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--paddy);color:#fff}
 .bar-call{display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--paddy)}
 .bar-call svg{font-size:1.1rem}
 

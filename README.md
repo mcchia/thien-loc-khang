@@ -1,18 +1,24 @@
 # Thiên Lộc Khang — corporate website
 
-Static, bilingual (EN / VI) B2B website. No build step; works on GitHub Pages.
-Hosted free on Cloudflare Pages (or Netlify) straight from this repo; no build step. Live address: https://thienlockhang.pages.dev/
+Static website hosted free on Cloudflare Pages straight from this repo. Live address: https://thienlockhang.pages.dev/
+
+Each page is in ONE language, so Vietnamese and English never mix:
 
 ```
-index.html            page structure + English copy
-assets/css/styles.css design system
-assets/js/config.js   ★ owner settings: contact, form endpoint, feature flags, indexing
-assets/js/i18n.js     Vietnamese copy (English lives in index.html)
-assets/js/main.js     language switch, form, nav, review mode
-assets/img, video     optimised from the supplied materials
+public/index.html        Company page, Vietnamese   (https://thienlockhang.pages.dev/)
+public/en/index.html     Company page, English      (https://thienlockhang.pages.dev/en/)
+public/shop/index.html   Retail order page, Vietnamese only (domestic COD / Zalo / VietQR)
+tools/build_pages.py     ★ wording of both company pages (VI and EN lists) + shared layout
+public/assets/js/config.js ★ owner settings: contact, form endpoint, feature flags, indexing
+public/assets/css/styles.css  company page design      public/assets/css/shop.css  shop design
+public/assets/js/main.js  company page behaviour       public/assets/js/shop.js    shop behaviour
 ```
 
-Preview locally: `python3 -m http.server` in this folder.
+**Changing company-page text:** edit the VI and/or EN list in `tools/build_pages.py`, run
+`python3 tools/build_pages.py`, and commit. Do not edit `public/index.html` or `public/en/index.html` by hand
+(they are regenerated).
+
+Preview locally: `python3 -m http.server` inside `public/`.
 **Review mode:** open `/?review=1` — every item that needs your confirmation is outlined in red with a note.
 
 ## Before launch (checklist)
