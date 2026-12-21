@@ -13,6 +13,7 @@
   doc.querySelectorAll("[data-cfg-href]").forEach(function (el) {
     el.setAttribute("href", el.getAttribute("data-cfg-href").replace(/\{([^}]+)\}/g, function (_, p) { return get(p) || ""; }));
   });
+  if (lang === "en" && get("contact.phoneDisplayEn")) doc.querySelectorAll('[data-cfg-text="contact.phoneDisplay"]').forEach(function (el) { el.textContent = get("contact.phoneDisplayEn"); });
   var wa = get("contact.whatsapp");
   if (wa) { $("wa-li").hidden = false; $("wa-link").href = "https://wa.me/" + wa; }
   if (get("contact.showStreetAddress")) $("addr").textContent = lang === "vi" ? get("contact.streetAddressVi") : get("contact.streetAddressEn");

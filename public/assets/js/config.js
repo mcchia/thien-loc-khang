@@ -20,9 +20,12 @@ window.TLK_CONFIG = {
   contact: {
     // Confirmed by owner. A company-domain email (e.g. sales@yourdomain) would look more credible to importers than Gmail.
     email: "linhnhk514@gmail.com",
-    phoneDisplay: "+84 983 050 104",
-    phoneHref: "+84983050104",
-    whatsapp: "",                         // e.g. "84983050104" (digits only). Leave empty to hide the button.
+    // One hotline for every page (company VI/EN and /shop/). Zalo uses the same number.
+    phoneDisplay: "0862 598 768",        // shown on Vietnamese pages
+    phoneDisplayEn: "+84 862 598 768",   // shown on the English page
+    phoneHref: "+84862598768",
+    zalo: "0862598768",
+    whatsapp: "",                         // e.g. "84862598768" (digits only). Leave empty to hide the button.
     city: "Hanoi, Vietnam",
 
     // The registered office on the certificate looks like a residential-style address
@@ -63,10 +66,9 @@ window.TLK_CONFIG = {
     // While empty, the customer must send the order to you via Zalo or email themselves.
     orderEndpoint: "",
 
-    // Retail hotline and Zalo for the /shop/ page (the company pages keep contact.phone).
+    // Hotline and Zalo for /shop/ — same as contact above.
     phoneDisplay: "0862 598 768",
     phoneHref: "+84862598768",
-    // Zalo number for orders (digits only, Vietnamese format). Leave "" to hide the Zalo button.
     zalo: "0862598768",
 
     currency: "VND",

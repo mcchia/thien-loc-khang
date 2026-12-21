@@ -109,6 +109,7 @@ VI = dict(
 
     # 08 Contact
     ct_h2="Liên hệ hợp tác", ct_sub="Gửi nhu cầu để nhận báo giá hoặc mẫu thử gạo ST25 Lộc Khang.",
+    phone_fallback="0862 598 768",
     c_email="Email", c_phone="Điện thoại", c_wa_chat="Nhắn tin",
     f_type="Tôi muốn", o_quote="Yêu cầu báo giá", o_samples="Yêu cầu mẫu thử", o_partner="Hợp tác phân phối", o_other="Yêu cầu khác",
     f_name="Họ và tên *", f_company="Tên doanh nghiệp *", f_email="Email *", f_phone="Điện thoại / Zalo",
@@ -207,6 +208,7 @@ EN = dict(
     f4q="Can you pack to our specification?", f4a="Yes. Besides 1 kg and 5 kg bags, other weights can be packed per order. Private-label options are discussed case by case.",
 
     ct_h2="Partner with us", ct_sub="Send your requirements for a quotation or samples of Loc Khang ST25.",
+    phone_fallback="+84 862 598 768",
     c_email="Email", c_phone="Phone", c_wa_chat="Chat",
     f_type="I would like to", o_quote="Request a quotation", o_samples="Request samples", o_partner="Discuss distribution", o_other="Other enquiry",
     f_name="Full name *", f_company="Company *", f_email="Email *", f_phone="Phone / WhatsApp",
@@ -466,7 +468,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <p>{{ct_sub}}</p>
       <ul class="contact-list">
         <li><span>{{c_email}}</span><a data-cfg-href="mailto:{contact.email}" data-cfg-text="contact.email" href="mailto:linhnhk514@gmail.com">linhnhk514@gmail.com</a></li>
-        <li><span>{{c_phone}}</span><a data-cfg-href="tel:{contact.phoneHref}" data-cfg-text="contact.phoneDisplay" href="tel:+84983050104">+84 983 050 104</a></li>
+        <li><span>{{c_phone}}</span><a data-cfg-href="tel:{contact.phoneHref}" data-cfg-text="contact.phoneDisplay" href="tel:+84862598768">{{phone_fallback}}</a></li>
+        <li><span>Zalo</span><a data-cfg-href="https://zalo.me/{contact.zalo}" data-cfg-text="contact.phoneDisplay" href="https://zalo.me/0862598768" target="_blank" rel="noopener">{{phone_fallback}}</a></li>
         <li id="wa-li" hidden><span>WhatsApp</span><a id="wa-link" href="#" rel="noopener" target="_blank">{{c_wa_chat}}</a></li>
       </ul>
     </div>
@@ -518,7 +521,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     </nav>
     <div class="foot-contact">
       <a data-cfg-href="mailto:{contact.email}" data-cfg-text="contact.email" href="mailto:linhnhk514@gmail.com">linhnhk514@gmail.com</a>
-      <a data-cfg-href="tel:{contact.phoneHref}" data-cfg-text="contact.phoneDisplay" href="tel:+84983050104">+84 983 050 104</a>
+      <a data-cfg-href="tel:{contact.phoneHref}" data-cfg-text="contact.phoneDisplay" href="tel:+84862598768">{{phone_fallback}}</a>
       {{shop_link}}
     </div>
   </div>
