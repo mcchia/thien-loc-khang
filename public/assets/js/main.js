@@ -52,7 +52,7 @@
   var metaDesc = doc.querySelector('meta[name="description"]');
   var enTitle = doc.title, enDesc = metaDesc.getAttribute("content");
   var viTitle = "Thiên Lộc Khang | Cung ứng gạo thơm ST25 cho đối tác B2B";
-  var viDesc = "Cung ứng gạo thơm ST25 và gạo phục vụ xuất khẩu với chất lượng được kiểm chứng, quy cách linh hoạt cho đối tác trong nước và quốc tế.";
+  var viDesc = "Gạo Việt chất lượng cho đối tác trong nước và quốc tế: gạo thơm ST25 và gạo phục vụ xuất khẩu, chất lượng được kiểm chứng, quy cách đóng gói theo yêu cầu.";
 
   function setLang(lang, persist) {
     if (lang !== "vi") lang = "en";

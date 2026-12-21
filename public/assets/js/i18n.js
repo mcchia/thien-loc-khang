@@ -12,8 +12,8 @@ window.TLK_VI = {
   cta_quote: "Yêu cầu báo giá", cta_samples: "Yêu cầu mẫu thử",
 
   /* 01 Hero */
-  hero_title: "Gạo Việt chất lượng.<br><em>Kết nối thị trường toàn cầu.</em>",
-  hero_lead: "Cung ứng gạo thơm ST25 và gạo phục vụ xuất khẩu với chất lượng được kiểm chứng, quy cách linh hoạt cho đối tác trong nước và quốc tế.",
+  hero_title: "Gạo Việt chất lượng<br><em>cho đối tác trong nước và quốc tế.</em>",
+  hero_lead: "Cung ứng gạo thơm ST25 và gạo phục vụ xuất khẩu, chất lượng được kiểm chứng, quy cách đóng gói theo yêu cầu.",
   tb1: "Nguồn gốc Việt Nam", tb2: "Kiểm nghiệm độc lập", tb3: "Đóng gói linh hoạt",
 
   /* 02 Products */
