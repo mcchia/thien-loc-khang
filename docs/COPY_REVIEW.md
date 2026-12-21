@@ -32,7 +32,10 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `tb2` | Kiểm nghiệm độc lập | Independently tested |
 | `tb3` | Đóng gói theo yêu cầu | Packed to order |
 | `hero_alt` | Nhà máy xay xát giữa cánh đồng lúa Đồng bằng sông Cửu Long | Rice mill among the rice fields of the Mekong Delta |
-| `badge` |  Giống ST25  đạt giải Gạo ngon nhất thế giới năm 2019 |  The ST25 variety  was named World's Best Rice in 2019 |
+| `badge` |  Giống lúa ST25  của kỹ sư Hồ Quang Cua đoạt giải “Gạo ngon nhất thế giới” 2019 do The Rice Trader tổ chức |  The ST25 rice variety , bred by engineer Ho Quang Cua, won “World's Best Rice” 2019, organised by The Rice Trader |
+| `src` | Xem nguồn | View sources |
+| `src_vi` | Tuổi Trẻ (tiếng Việt) | Tuổi Trẻ (Vietnamese) |
+| `src_en` | Tuoi Tre News (tiếng Anh) | Tuoi Tre News (English) |
 | `p_h2` | Gạo thơm ST25 Lộc Khang | Loc Khang ST25 Fragrant Rice |
 | `p_sub` | Hạt dài, cơm dẻo, thơm nhẹ. Phù hợp cho bán lẻ, bếp ăn và quà tặng. | Long grains that cook soft with a light fragrance. Suited to retail, kitchens and gifting. |
 | `p_alt` | Túi gạo thơm ST25 Lộc Khang 5 kg | Loc Khang ST25 fragrant rice, 5 kg bag |

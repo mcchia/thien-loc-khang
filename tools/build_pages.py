@@ -39,7 +39,8 @@ VI = dict(
     hero_p="100% giống ST25, xay xát trên dây chuyền hiện đại, có phiếu kiểm nghiệm độc lập và đóng gói theo yêu cầu.",
     tb1="Giống gạo đạt giải năm 2019", tb2="Kiểm nghiệm độc lập", tb3="Đóng gói theo yêu cầu",
     hero_alt="Nhà máy xay xát giữa cánh đồng lúa Đồng bằng sông Cửu Long",
-    badge="<b>Giống ST25</b> đạt giải Gạo ngon nhất thế giới năm 2019",
+    badge="<b>Giống lúa ST25</b> của kỹ sư Hồ Quang Cua đoạt giải “Gạo ngon nhất thế giới” 2019 do The Rice Trader tổ chức",
+    src="Xem nguồn", src_vi="Tuổi Trẻ (tiếng Việt)", src_en="Tuoi Tre News (tiếng Anh)",
 
     # 02 Product
     p_h2="Gạo thơm ST25 Lộc Khang", p_sub="Hạt dài, cơm dẻo, thơm nhẹ. Phù hợp cho bán lẻ, bếp ăn và quà tặng.",
@@ -143,7 +144,8 @@ EN = dict(
     hero_p="100% ST25 rice, milled on modern lines, independently lab-tested and packed to your requirements.",
     tb1="Award-winning variety (2019)", tb2="Independently tested", tb3="Packed to order",
     hero_alt="Rice mill among the rice fields of the Mekong Delta",
-    badge="<b>The ST25 variety</b> was named World's Best Rice in 2019",
+    badge="<b>The ST25 rice variety</b>, bred by engineer Ho Quang Cua, won “World's Best Rice” 2019, organised by The Rice Trader",
+    src="View sources", src_vi="Tuổi Trẻ (Vietnamese)", src_en="Tuoi Tre News (English)",
 
     p_h2="Loc Khang ST25 Fragrant Rice", p_sub="Long grains that cook soft with a light fragrance. Suited to retail, kitchens and gifting.",
     p_alt="Loc Khang ST25 fragrant rice, 5 kg bag",
@@ -315,7 +317,11 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <figure class="hero-visual">
       <img src="{{root}}assets/img/facility-aerial.webp" alt="{{hero_alt}}" width="1290" height="955" fetchpriority="high">
-      <figcaption class="hero-badge"><svg><use href="#i-award"/></svg><span>{{badge}}</span></figcaption>
+      <figcaption class="hero-badge"><svg><use href="#i-award"/></svg><div><span>{{badge}}</span>
+        <details class="src"><summary>{{src}}</summary>
+          <a href="https://tuoitre.vn/lan-dau-tien-viet-nam-dat-giai-gao-ngon-nhat-the-gioi-20191112175951791.htm" target="_blank" rel="noopener" hreflang="vi">{{src_vi}} ↗</a>
+          <a href="https://tuoitrenews.vn/news/business/20191113/vietnam-wins-worlds-best-rice-title-for-1st-time/51859.html" target="_blank" rel="noopener" hreflang="en">{{src_en}} ↗</a>
+        </details></div></figcaption>
     </figure>
   </div>
 </section>
