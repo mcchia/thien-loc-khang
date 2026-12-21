@@ -12,8 +12,6 @@ window.TLK_CONFIG = {
     nameVi: "Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang",
     nameEn: "THIEN LOC KHANG PRODUCTION AND TRADING CO., LTD",
     brand: "Thiên Lộc Khang",
-    enterpriseNo: "0111026839",          // from the business registration certificate
-    registeredYear: "2025",              // registered 16 Apr 2025
     country: "Vietnam"
   },
 
@@ -98,6 +96,9 @@ window.TLK_CONFIG = {
     // The QR the owner supplied (TPBank) decodes to this account. The page builds a VietQR code with the
     // order code as transfer note; if img.vietqr.io is unreachable it shows the owner's static QR (qrImage).
     // [REVIEW] The account is in a personal name. A company account looks more trustworthy to buyers.
+    // QR is switched OFF until prices are shown (owner decision). Set showQr: true to bring it back
+    // exactly as before; the bank details and the static QR image are kept.
+    showQr: false,
     bank: { bankId: "TPB", accountNumber: "10002336645", accountName: "NGO HOANG KHANH LINH",
             qrImage: "/assets/img/qr-tpbank.webp" }
   },

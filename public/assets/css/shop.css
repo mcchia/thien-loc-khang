@@ -266,7 +266,7 @@ dialog p{margin-bottom:12px;color:var(--muted)}
 .src summary::after{content:" ▾"}.src[open] summary::after{content:" ▴"}
 .src a{display:block;margin-top:4px;color:inherit;text-decoration:underline}
 
-/* one-line pointer for business buyers (top of page) */
-.b2b-strip{margin:0;padding:9px 16px;background:var(--paddy);color:rgba(255,255,255,.88);text-align:center;font-size:.88rem;line-height:1.4}
-.b2b-strip a{color:var(--grain);font-weight:700;text-decoration:none;white-space:nowrap}
-.b2b-strip a:hover{text-decoration:underline}
+/* one-line pointer for business buyers (under the hero button, like the retail link on the company page) */
+.b2b-line{margin:16px 0 0;font-size:.92rem;color:rgba(255,255,255,.8)}
+.b2b-line a{color:var(--grain);font-weight:700;text-decoration:none;white-space:nowrap}
+.b2b-line a:hover{text-decoration:underline}

@@ -131,7 +131,7 @@
     var bank = SHOP.bank || {}, qr = $("d-qr");
     qr.hidden = o.payment !== "bank";
     if (o.payment === "bank") {
-      if (bank.bankId && bank.accountNumber) {
+      if (SHOP.showQr && bank.bankId && bank.accountNumber) {
         var url = "https://img.vietqr.io/image/" + encodeURIComponent(bank.bankId) + "-" + encodeURIComponent(bank.accountNumber) + "-compact2.png?addInfo=" +
           encodeURIComponent(o.code) + "&accountName=" + encodeURIComponent(bank.accountName || "") + (o.subtotal ? "&amount=" + o.subtotal : "");
         var img = $("d-qr-img");

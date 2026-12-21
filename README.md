@@ -28,7 +28,7 @@ Preview locally: `python3 -m http.server` inside `public/`.
 1. **Indexing is OFF** (`noindex`). Set `allowIndexing: true` in `config.js` after review, and add the site to the sitemap if wanted.
 2. **Enquiry form** — set `form.endpoint` (Formspree / Getform / Basin). Until then the form opens the visitor's email client.
 3. **Contact details** — set to linhnhk514@gmail.com / +84 983 050 104 (confirmed). A company-domain email would look more credible; add WhatsApp in `config.js` if used.
-4. **Company details** — the company pages show only the company name: no tax code, address or founding year (owner decision). The registered address is deliberately not stored in `config.js` (the file is public). The /shop/ page keeps MST + city because Decree 52/2013 requires seller identification on a selling website.
+4. **Company details** — the company pages show only the company name: no tax code, address or founding year (owner decision). The registered address is deliberately not stored in `config.js` (the file is public). The /shop/ page also shows no tax code (owner decision, Dec 2026). Note: Decree 52/2013 asks selling websites to identify the seller; add it back if required when notifying online.gov.vn.
 5. **Food-safety certificate** 129/2023/NNPTNT-LAN (14 Jul 2023) is hidden: such certificates are usually valid 3 years, so it may have expired. Confirm before enabling `showFoodSafetyCert`.
 6. **Production partner** — copy says rice is milled at a *contracted partner facility in Long An*, as stated on the product declaration (manufacturer: V.S Thiên Lộc Phú Co., Ltd). Confirm the aerial/machinery photos show that facility, and decide whether to name it.
 7. **ST25 name** — owner confirmed the ST25 name will be used. The hero badge credits the award to the *ST25 variety* (bred by engineer Hồ Quang Cua; "World's Best Rice" 2019, The Rice Trader), with a "Xem nguồn" toggle linking to Tuổi Trẻ (VI) and Tuoi Tre News (EN). It is not a Thiên Lộc Khang award. "100% ST25" rests on the self-declaration only; keep seed/paddy purchase records as proof.
@@ -55,7 +55,7 @@ Until step 3, customers must send their order via Zalo/email from the confirmati
 
 Still to fill in `config.js → shop`:
 1. **Prices** — hidden by owner decision; the page shows "Giá báo khi gọi" and VietQR codes carry no amount. Set `price` (VND incl. VAT) to show them later.
-2. **Bank account** — TPBank 10002336645 (NGO HOANG KHANH LINH), from the owner's QR. The page builds a VietQR code with the order code as transfer note and falls back to the owner's static QR (`img/qr-tpbank.webp`) if vietqr.io is down. A company account would look more trustworthy.
+2. **Bank account** — QR is switched OFF (`shop.showQr: false`) until prices are shown; set it to `true` to restore it. TPBank 10002336645 (NGO HOANG KHANH LINH), from the owner's QR. The page builds a VietQR code with the order code as transfer note and falls back to the owner's static QR (`img/qr-tpbank.webp`) if vietqr.io is down. A company account would look more trustworthy.
    **Shop hotline / Zalo:** 0862 598 768 (`shop.phoneDisplay`, `shop.zalo`); the company pages keep 0983 050 104.
 3. **1 kg photo** — the 1 kg option uses the 5 kg bag image.
 4. **Legal (Vietnam):** notify the Ministry of Industry and Trade at online.gov.vn (free) before promoting; show the full business address; personal data falls under Decree 13/2023.
