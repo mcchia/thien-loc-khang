@@ -56,7 +56,6 @@ VI = dict(
     # 03 About
     a_h2="Đối tác cung ứng gạo ST25",
     a_p="Thiên Lộc Khang đưa gạo ST25 từ Đồng bằng sông Cửu Long đến nhà phân phối, hệ thống bán lẻ và doanh nghiệp, với chất lượng kiểm chứng được và điều kiện cung ứng rõ ràng.",
-    a_alt="Nhân viên Thiên Lộc Khang giới thiệu gạo ST25 tại gian hàng hội chợ", a_cap="Gian hàng Thiên Lộc Khang tại hội chợ, tháng 11/2026",
     v1t="Nguồn gạo Việt Nam", v1p="Gạo từ vùng lúa Đồng bằng sông Cửu Long.",
     v2t="Chất lượng kiểm chứng", v2p="Phiếu kiểm nghiệm độc lập, thông số in rõ trên bao bì.",
     v3t="Quy cách linh hoạt", v3p="Đóng gói cho bán lẻ, bán sỉ và đơn hàng doanh nghiệp.",
@@ -159,7 +158,6 @@ EN = dict(
 
     a_h2="Your ST25 rice supply partner",
     a_p="Thien Loc Khang brings ST25 rice from the Mekong Delta to distributors, retailers and businesses, with verifiable quality and clear supply terms.",
-    a_alt="Thien Loc Khang staff presenting ST25 rice at a trade fair stand", a_cap="Thien Loc Khang stand at a trade fair, November 2026",
     v1t="Vietnamese origin", v1p="Rice from the Mekong Delta growing region.",
     v2t="Verified quality", v2p="Independent lab report; specifications printed on every bag.",
     v3t="Flexible packing", v3p="Packs for retail, wholesale and corporate orders.",
@@ -352,21 +350,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 
 <!-- 03 ABOUT -->
 <section class="section section-tint" id="about">
-  <div class="wrap split">
-    <figure class="split-media">
-      <img src="{{root}}assets/img/booth-staff.webp" alt="{{a_alt}}" width="900" height="1200" loading="lazy" data-review="People are shown. Confirm they agree to appear on the website.">
-      <figcaption>{{a_cap}}</figcaption>
-    </figure>
-    <div>
-      <h2>{{a_h2}}</h2>
-      <p class="split-lead">{{a_p}}</p>
-      <ul class="cards-2x2">
+  <div class="wrap">
+    <header class="sec-head"><h2>{{a_h2}}</h2><p>{{a_p}}</p></header>
+    <ul class="cards-4">
         <li class="icard"><span class="ico"><svg><use href="#i-leaf"/></svg></span><h3>{{v1t}}</h3><p>{{v1p}}</p></li>
         <li class="icard"><span class="ico"><svg><use href="#i-lab"/></svg></span><h3>{{v2t}}</h3><p>{{v2p}}</p></li>
         <li class="icard"><span class="ico"><svg><use href="#i-box"/></svg></span><h3>{{v3t}}</h3><p>{{v3p}}</p></li>
         <li class="icard"><span class="ico"><svg><use href="#i-hand"/></svg></span><h3>{{v4t}}</h3><p>{{v4p}}</p></li>
-      </ul>
-    </div>
+    </ul>
   </div>
 </section>
 

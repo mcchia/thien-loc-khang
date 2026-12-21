@@ -60,8 +60,6 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `retail` | Mua cho gia đình?  Đặt hàng lẻ online →  |  |
 | `a_h2` | Đối tác cung ứng gạo ST25 | Your ST25 rice supply partner |
 | `a_p` | Thiên Lộc Khang đưa gạo ST25 từ Đồng bằng sông Cửu Long đến nhà phân phối, hệ thống bán lẻ và doanh nghiệp, với chất lượng kiểm chứng được và điều kiện cung ứng rõ ràng. | Thien Loc Khang brings ST25 rice from the Mekong Delta to distributors, retailers and businesses, with verifiable quality and clear supply terms. |
-| `a_alt` | Nhân viên Thiên Lộc Khang giới thiệu gạo ST25 tại gian hàng hội chợ | Thien Loc Khang staff presenting ST25 rice at a trade fair stand |
-| `a_cap` | Gian hàng Thiên Lộc Khang tại hội chợ, tháng 11/2026 | Thien Loc Khang stand at a trade fair, November 2026 |
 | `v1t` | Nguồn gạo Việt Nam | Vietnamese origin |
 | `v1p` | Gạo từ vùng lúa Đồng bằng sông Cửu Long. | Rice from the Mekong Delta growing region. |
 | `v2t` | Chất lượng kiểm chứng | Verified quality |
