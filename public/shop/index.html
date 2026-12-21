@@ -13,10 +13,8 @@
 <meta property="og:title" content="Gạo thơm ST25 Lộc Khang — giao tận nhà">
 <meta property="og:description" content="Cơm dẻo, thơm. Từ đồng bằng sông Cửu Long đến bếp nhà bạn.">
 <meta property="og:image" content="https://thienlockhang.pages.dev/assets/img/og-shop.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/shop.css">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=f49dbdaa">
+<link rel="stylesheet" href="../assets/css/shop.css?v=b233cec5">
 </head>
 <body>
 
@@ -31,6 +29,7 @@
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 13.5V17a2 2 0 0 1-2 2A14 14 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -50,11 +49,11 @@
 <main>
 <!-- 1 · HOOK: what it is, what it costs, one action -->
 <section class="hero">
-  <div class="hero-field" aria-hidden="true"><img src="../assets/img/facility-aerial.webp" alt="" width="1290" height="955" fetchpriority="high"></div>
+  <div class="hero-field" aria-hidden="true"><img src="../assets/img/facility-aerial.webp" alt="" width="1290" height="949" fetchpriority="high"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="hero-tag"><svg><use href="#i-grain"/></svg><span>Đặc sản đồng bằng sông Cửu Long</span></p>
-      <h1>Gạo thơm <em>ST25</em> Lộc Khang</h1>
+      <h1>Gạo thơm <em>ST25</em> Lộc&nbsp;Khang</h1>
       <p class="hero-sub">Cơm dẻo, thơm, ngọt tự nhiên. Từ đồng bằng sông Cửu Long đến bếp nhà bạn.</p>
       <div class="price-row" id="hero-prices"></div>
       <a class="btn btn-lg" href="#order">Đặt hàng ngay</a>
@@ -84,7 +83,7 @@
     <h2 class="sec-title">Xay xát hiện đại giữa đồng lúa</h2>
     <p class="sec-sub">Gạo được xay xát và đóng gói tại nhà máy đối tác ở Tân Trụ, Long An (nay thuộc tỉnh Tây Ninh). Tên và địa chỉ nhà máy được in rõ trên bao bì.</p>
     <div class="fgal">
-      <figure class="fg-main"><img src="../assets/img/facility-aerial.webp" alt="Ảnh flycam nhà máy giữa cánh đồng lúa" width="1290" height="955" loading="lazy" data-zoom><figcaption>Toàn cảnh nhà máy giữa cánh đồng lúa</figcaption></figure>
+      <figure class="fg-main"><img src="../assets/img/facility-aerial.webp" alt="Ảnh flycam nhà máy giữa cánh đồng lúa" width="1290" height="949" loading="lazy" data-zoom><figcaption>Toàn cảnh nhà máy giữa cánh đồng lúa</figcaption></figure>
       <figure><img src="../assets/img/optical-sorter.webp" alt="Máy bắn màu quang học SORTEX" width="1280" height="853" loading="lazy" data-zoom><figcaption>Máy bắn màu quang học loại bỏ hạt lỗi</figcaption></figure>
       <figure><img src="../assets/img/mill-1.webp" alt="Máy xay xát Bühler" width="1280" height="853" loading="lazy" data-zoom><figcaption>Máy xay xát Bühler</figcaption></figure>
       <figure><img src="../assets/img/mill-2.webp" alt="Dây chuyền xát trắng" width="1280" height="853" loading="lazy" data-zoom><figcaption>Dây chuyền xát trắng, đánh bóng</figcaption></figure>
@@ -194,7 +193,7 @@
           <label class="f"><span>Họ và tên</span><input name="name" autocomplete="name" required></label>
           <label class="f"><span>Số điện thoại</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx"></label>
         </div>
-        <label class="f"><span>Địa chỉ nhận hàng</span><input name="address" autocomplete="street-address" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố"></label>
+        <label class="f"><span>Địa chỉ nhận hàng</span><input name="address" autocomplete="street-address" required placeholder="Số nhà, đường, xã, tỉnh"></label>
         <details class="note-toggle"><summary>+ Thêm ghi chú (không bắt buộc)</summary>
           <label class="f"><textarea name="note" rows="2" placeholder="Giờ nhận hàng, gọi trước khi giao…"></textarea></label>
         </details>
@@ -220,7 +219,7 @@
     <!-- 5 · CONFIRMATION (replaces the form) -->
     <div class="order-card done" id="done" hidden tabindex="-1">
       <span class="done-ico"><svg><use href="#i-check"/></svg></span>
-      <h3>Đặt hàng thành công!</h3>
+      <h3 id="d-title">Đặt hàng thành công!</h3>
       <p class="done-code"><span>Mã đơn</span> <b id="d-code"></b></p>
       <p id="d-next">Chúng tôi sẽ gọi cho bạn để xác nhận đơn và phí giao hàng trước khi gửi hàng.</p>
       <div id="d-qr" class="qr-box" hidden>
@@ -228,12 +227,13 @@
         <p id="d-qr-text"></p>
       </div>
       <div id="d-manual" class="manual" hidden>
-        <p><strong>Bước cuối:</strong> bấm gửi đơn qua Zalo hoặc email để chúng tôi nhận được.</p>
+        <p id="d-why"><strong>Đơn chưa được gửi.</strong> Bấm một trong hai nút dưới đây để chúng tôi nhận được đơn.</p>
         <div class="manual-btns">
           <a class="btn" id="m-zalo" target="_blank" rel="noopener">Gửi qua Zalo</a>
           <a class="btn btn-line" id="m-mail">Gửi qua email</a>
         </div>
-        <small>Đơn hàng đã được sao chép, bạn chỉ cần dán vào Zalo.</small>
+        <small>Khi mở Zalo, hãy dán (nội dung đơn được sao chép sẵn) rồi bấm gửi. Nếu chưa dán được, sao chép ở ô dưới.</small>
+        <textarea id="d-text" rows="6" readonly aria-label="Nội dung đơn hàng"></textarea>
       </div>
       <button type="button" class="btn btn-line" id="again">Đặt thêm đơn khác</button>
     </div>
@@ -280,7 +280,7 @@
   <form method="dialog"><button class="btn btn-sm">Đóng</button></form>
 </dialog>
 
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/shop.js"></script>
+<script src="../assets/js/config.js?v=4c7dd64d"></script>
+<script src="../assets/js/shop.js?v=2347b6a9"></script>
 </body>
 </html>

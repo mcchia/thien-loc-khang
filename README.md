@@ -15,7 +15,7 @@ public/assets/js/main.js  company page behaviour       public/assets/js/shop.js 
 ```
 
 **Changing company-page text:** edit the VI and/or EN list in `tools/build_pages.py`, run
-`python3 tools/build_pages.py`, and commit. Do not edit `public/index.html` or `public/en/index.html` by hand
+`python3 tools/build_pages.py`, and commit. Run it after any CSS or JS change too: it refreshes the `?v=` tags that stop browsers from using old files. Do not edit `public/index.html` or `public/en/index.html` by hand
 (they are regenerated).
 
 Preview locally: `python3 -m http.server` inside `public/`.

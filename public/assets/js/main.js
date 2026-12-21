@@ -54,7 +54,14 @@
   });
 
   /* Enquiry form */
-  var msg = $("form-msg"), M = form.dataset;
+  var msg = $("form-msg"), M = form.dataset, fallback = $("fallback");
+  $("fallback-copy").addEventListener("click", function () {
+    var t = $("fallback-text"), b = this;
+    function done() { b.textContent = M.msgCopied; }
+    t.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, function () {});
+    else if (doc.execCommand("copy")) done();
+  });
   function setMsg(text, kind) { msg.textContent = text; msg.className = "form-msg " + (kind || ""); }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -63,9 +70,10 @@
     form.querySelectorAll("[required]").forEach(function (f) {
       var bad = f.type === "checkbox" ? !f.checked : !f.value.trim();
       if (f.type === "email" && f.value && !/^\S+@\S+\.\S+$/.test(f.value)) bad = true;
-      f.classList.toggle("invalid", bad); if (bad) ok = false;
+      f.classList.toggle("invalid", bad); f.setAttribute("aria-invalid", String(bad)); if (bad) ok = false;
     });
-    if (!ok) { setMsg(M.msgRequired, "err"); return; }
+    if (!ok) { setMsg(M.msgRequired, "err"); form.querySelector(".invalid").focus(); return; }
+    fallback.hidden = true;
 
     var data = {}; new FormData(form).forEach(function (v, k) { if (k !== "website") data[k] = v; });
     if (extra.hidden) { delete data.volume; delete data.destination; }
@@ -88,7 +96,9 @@
         .then(function (r) { if (!r.ok) throw new Error(r.status); setMsg(M.msgOk, "ok"); form.reset(); syncType(); })
         .catch(function () { setMsg(M.msgErr, "err"); });
     } else {
-      setMsg(M.msgMailto, "ok");
+      // Many visitors have no mail app set up, so always offer the text to copy as well
+      setMsg(M.msgMailto + " " + get("contact.email") + ".", "ok");
+      $("fallback-text").value = subject + "\n\n" + body; fallback.hidden = false;
       location.href = "mailto:" + get("contact.email") + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
   });

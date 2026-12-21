@@ -250,3 +250,38 @@ svg{flex:none}
   .faq{margin-top:56px}
 }
 @media (max-width:380px){.brand-text b{font-size:1rem}.brand img{height:26px}.lang span,.lang a{padding:.5em .6em}}
+
+/* QC pass: line breaks, touch targets, small screens */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.lang span,.lang a{display:grid;place-items:center;min-width:40px;min-height:38px}
+.contact-list a,.foot-grid nav a,.foot-contact a{display:inline-block;padding:6px 0}
+.foot-grid nav,.foot-contact{gap:0;align-items:flex-start}
+.text-link,.link-btn,.retail a,.records a{display:inline-block;padding:8px 0}
+.field-row{row-gap:0}
+.fallback{margin-top:14px;display:grid;gap:10px;justify-items:start}
+.fallback textarea{width:100%;font:inherit;font-size:.85rem;padding:.75em .9em;border:1.5px solid rgba(18,58,34,.22);border-radius:10px;background:var(--tint);color:var(--text)}
+::selection{background:var(--gold);color:var(--forest)}
+@media (max-width:600px){
+  .trust{margin-top:28px}
+  .cards-4{gap:12px}
+  .icard{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:18px;align-content:start}
+  .icard .ico{grid-row:span 2}
+  .icard h3{margin-top:0}
+  .cards-2 .cta-row .btn{flex:1 1 100%}
+}
+@media (max-width:380px){
+  .header-inner{gap:8px}
+  .header-actions{gap:8px}
+  .brand{gap:7px}
+  .brand-text b{font-size:.95rem}
+  .lang span,.lang a{min-width:34px;padding:.4em}
+  .hero .cta-row .btn{flex:1 1 100%}
+}
+@media (max-width:340px){
+  .wrap{width:calc(100% - 28px)}
+  .brand img{height:22px}
+  .brand-text b{font-size:.88rem}
+  .menu-btn{width:38px}
+  .menu-btn span{left:9px;right:9px}
+}

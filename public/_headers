@@ -1,4 +1,12 @@
-/assets/*
+/assets/css/*
+  Cache-Control: no-cache
+/assets/js/*
+  Cache-Control: no-cache
+/assets/img/*
+  Cache-Control: public, max-age=86400
+/assets/fonts/*
+  Cache-Control: public, max-age=86400
+/assets/video/*
   Cache-Control: public, max-age=86400
 /*
   X-Content-Type-Options: nosniff

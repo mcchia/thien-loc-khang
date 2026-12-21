@@ -19,10 +19,8 @@
 <meta property="og:url" content="https://thienlockhang.pages.dev/">
 <meta property="og:image" content="https://thienlockhang.pages.dev/assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/fonts.css?v=f49dbdaa">
+<link rel="stylesheet" href="assets/css/styles.css?v=29108401">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"THIEN LOC KHANG PRODUCTION AND TRADING CO., LTD","alternateName":["Thiên Lộc Khang","Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang"],"url":"https://thienlockhang.pages.dev/","logo":"https://thienlockhang.pages.dev/assets/img/emblem.png","taxID":"0111026839","address":{"@type":"PostalAddress","addressLocality":"Hanoi","addressCountry":"VN"},"email":"linhnhk514@gmail.com"}
 </script>
@@ -71,7 +69,7 @@
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>Gạo Việt chất lượng<br><em>cho đối tác trong nước và quốc tế</em></h1>
+      <h1>Gạo Việt chất&nbsp;lượng<br><em>cho đối&nbsp;tác trong&nbsp;nước và quốc&nbsp;tế</em></h1>
       <p class="lead">Cung ứng gạo thơm ST25 và gạo phục vụ xuất khẩu, chất lượng được kiểm chứng, quy cách đóng gói theo yêu cầu.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#contact" data-enquiry="quotation">Yêu cầu báo giá</a>
@@ -84,7 +82,7 @@
       </ul>
     </div>
     <figure class="hero-visual">
-      <img src="assets/img/facility-aerial.webp" alt="Cơ sở xay xát giữa cánh đồng lúa Đồng bằng sông Cửu Long" width="1290" height="955" fetchpriority="high">
+      <img src="assets/img/facility-aerial.webp" alt="Cơ sở xay xát giữa cánh đồng lúa Đồng bằng sông Cửu Long" width="1290" height="949" fetchpriority="high">
       <figcaption class="hero-badge"><svg><use href="#i-award"/></svg><span><b>Giống ST25</b> đạt giải Gạo ngon nhất thế giới 2019</span></figcaption>
     </figure>
   </div>
@@ -245,7 +243,7 @@
       </ul>
     </div>
     <form class="enq" id="enquiry-form" novalidate
-      data-msg-required="Vui lòng điền các trường bắt buộc và đánh dấu ô đồng ý." data-msg-sending="Đang gửi…" data-msg-ok="Cảm ơn Quý đối tác. Thiên Lộc Khang đã nhận yêu cầu và sẽ phản hồi sớm." data-msg-err="Chưa gửi được. Vui lòng gửi email trực tiếp cho Thiên Lộc Khang." data-msg-mailto="Đang mở ứng dụng email để hoàn tất yêu cầu…">
+      data-msg-required="Vui lòng điền các trường bắt buộc và đánh dấu ô đồng ý." data-msg-sending="Đang gửi…" data-msg-ok="Cảm ơn Quý đối tác. Thiên Lộc Khang đã nhận yêu cầu và sẽ phản hồi sớm." data-msg-err="Chưa gửi được. Vui lòng gửi email trực tiếp cho Thiên Lộc Khang." data-msg-mailto="Hãy bấm Gửi trong ứng dụng email vừa mở. Nếu không có gì mở ra, sao chép nội dung bên dưới và gửi tới" data-msg-copied="Đã sao chép">
       <label class="field"><span>Tôi muốn</span>
         <select name="type" id="f-type">
           <option value="quotation">Yêu cầu báo giá</option><option value="samples">Yêu cầu mẫu thử</option>
@@ -276,6 +274,10 @@
       <div class="form-foot">
         <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
         <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="fallback" id="fallback" hidden>
+        <textarea id="fallback-text" rows="6" readonly aria-label="Sao chép nội dung"></textarea>
+        <button class="btn btn-secondary btn-sm" type="button" id="fallback-copy">Sao chép nội dung</button>
       </div>
     </form>
   </div>
@@ -333,7 +335,7 @@
   <p id="lb-cap"></p>
 </dialog>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/config.js?v=4c7dd64d"></script>
+<script src="assets/js/main.js?v=a7faa264"></script>
 </body>
 </html>

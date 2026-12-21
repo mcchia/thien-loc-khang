@@ -6,7 +6,8 @@
 
   var DYN = {
     vi: { bag: "Túi", tbc: "Giá báo khi gọi", per: "/kg", from: "từ", tbc_total: "Báo khi gọi", err_bag: "Bạn chưa chọn túi gạo nào.", err_fields: "Vui lòng điền họ tên, số điện thoại và địa chỉ.",
-      err_phone: "Số điện thoại chưa đúng, ví dụ 0983 050 104.", sending: "Đang gửi đơn…", err_send: "Mạng chậm, chưa gửi được. Bạn có thể gửi đơn qua Zalo bên dưới.",
+      err_phone: "Số điện thoại chưa đúng, ví dụ 0983 050 104.", sending: "Đang gửi đơn…", err_send: "Mạng chậm, đơn chưa gửi được.",
+      ok_title: "Đặt hàng thành công!", manual_title: "Còn một bước: gửi đơn cho chúng tôi", manual_why: "Đơn chưa được gửi.", manual_how: "Bấm một trong hai nút dưới đây để chúng tôi nhận được đơn.",
       qr: "Quét mã để chuyển {amt}. Nội dung: {code}. Nên chuyển sau khi chúng tôi gọi xác nhận phí giao hàng.", qr_noamt: "Quét mã để chuyển khoản, nhập số tiền sau khi chúng tôi gọi xác nhận. Nội dung: {code}.",
       bank_tbc: "Chúng tôi sẽ gửi thông tin chuyển khoản khi gọi xác nhận đơn.", title: "Gạo thơm ST25 Lộc Khang — Đặt hàng giao tận nhà" }
   };
@@ -120,15 +121,23 @@
     fetch(SHOP.orderEndpoint, { method: "POST", body: JSON.stringify(o) })
       .then(function (r) { return r.json(); })
       .then(function (res) { if (!res.ok) throw new Error(res.error); showDone(o, text, true); })
-      .catch(function () { say(d("err_send"), true); showDone(o, text, false); })
+      .catch(function () { showDone(o, text, false, d("err_send")); })
       .then(function () { btn.disabled = false; });
   });
 
-  function showDone(o, text, sent) {
+  function showDone(o, text, sent, why) {
     form.hidden = true; var box = $("done"); box.hidden = false;
     $("d-code").textContent = o.code;
     $("d-next").hidden = !sent;
     $("d-manual").hidden = sent;
+    // Never claim success unless the order really reached us
+    $("d-title").textContent = sent ? d("ok_title") : d("manual_title");
+    box.classList.toggle("pending", !sent);
+    box.querySelector(".done-ico use").setAttribute("href", sent ? "#i-check" : "#i-send");
+    if (!sent) {
+      $("d-why").innerHTML = "<strong>" + esc(why || d("manual_why")) + "</strong> " + esc(d("manual_how"));
+      $("d-text").value = text;
+    }
     if (!sent) {
       var z = $("m-zalo"); z.hidden = !zalo; z.href = zalo;
       z.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {}); };

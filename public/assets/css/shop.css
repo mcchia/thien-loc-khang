@@ -258,3 +258,21 @@ dialog p{margin-bottom:12px;color:var(--muted)}
   .ptable th{width:42%}
   .ptable th,.ptable td{padding:10px 12px}
 }
+
+/* QC pass: line breaks, mobile hero, touch targets, unsent-order state */
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.done.pending .done-ico{background:var(--grain);color:var(--ink)}
+.manual textarea{width:100%;margin-top:10px;font:inherit;font-size:.85rem;padding:.7em .9em;border:1.5px solid var(--hay);border-radius:12px;background:#fff;color:var(--ink);text-align:left}
+.foot-links a{display:inline-block;padding:6px 0}
+.note-toggle summary,.linkish{padding:8px 0}
+.logo{min-height:44px}
+.bar-call{min-width:44px;min-height:44px;justify-content:center}
+::selection{background:var(--grain);color:var(--ink)}
+@media (max-width:560px){
+  .hero-tag,.hero h1,.hero-sub{max-width:calc(100% - 100px)}
+  .hero-tag{align-items:flex-start}
+  .price-row{margin-top:8px}
+  .hero-pack{right:-4px;top:64px}
+  .hero-pack img{max-height:150px}
+}

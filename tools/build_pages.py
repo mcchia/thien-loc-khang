@@ -13,6 +13,8 @@ To change wording: edit the VI or EN list below, then run
 and commit both generated files. Contact details, flags and the form
 endpoint stay in public/assets/js/config.js.
 """
+import hashlib
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
@@ -31,7 +33,7 @@ VI = dict(
     nav1="Sản phẩm", nav2="Về chúng tôi", nav3="Chất lượng", nav4="Hợp tác", nav5="Liên hệ",
     cta_quote="Yêu cầu báo giá", cta_samples="Yêu cầu mẫu thử",
 
-    hero_h1="Gạo Việt chất lượng<br><em>cho đối tác trong nước và quốc tế</em>",
+    hero_h1="Gạo Việt chất&nbsp;lượng<br><em>cho đối&nbsp;tác trong&nbsp;nước và quốc&nbsp;tế</em>",
     hero_p="Cung ứng gạo thơm ST25 và gạo phục vụ xuất khẩu, chất lượng được kiểm chứng, quy cách đóng gói theo yêu cầu.",
     tb1="Nguồn gốc Việt Nam", tb2="Kiểm nghiệm độc lập", tb3="Đóng gói linh hoạt",
     hero_alt="Cơ sở xay xát giữa cánh đồng lúa Đồng bằng sông Cửu Long",
@@ -110,7 +112,8 @@ VI = dict(
     f_consent="Đồng ý cho Thiên Lộc Khang sử dụng thông tin để phản hồi yêu cầu. *", f_submit="Gửi yêu cầu",
     msg_required="Vui lòng điền các trường bắt buộc và đánh dấu ô đồng ý.", msg_sending="Đang gửi…",
     msg_ok="Cảm ơn Quý đối tác. Thiên Lộc Khang đã nhận yêu cầu và sẽ phản hồi sớm.",
-    msg_err="Chưa gửi được. Vui lòng gửi email trực tiếp cho Thiên Lộc Khang.", msg_mailto="Đang mở ứng dụng email để hoàn tất yêu cầu…",
+    msg_err="Chưa gửi được. Vui lòng gửi email trực tiếp cho Thiên Lộc Khang.", msg_mailto="Hãy bấm Gửi trong ứng dụng email vừa mở. Nếu không có gì mở ra, sao chép nội dung bên dưới và gửi tới",
+    copy="Sao chép nội dung", copied="Đã sao chép",
 
     ft_legal="Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang", ft_legal2="Tên tiếng Anh: Thien Loc Khang Production and Trading Co., Ltd",
     ft_no="Mã số doanh nghiệp", ft_shop="Mua lẻ online →", ft_privacy="Chính sách quyền riêng tư",
@@ -212,7 +215,8 @@ EN = dict(
     f_consent="I agree that Thien Loc Khang may use this information to respond to my request. *", f_submit="Send request",
     msg_required="Please complete the required fields and tick the consent box.", msg_sending="Sending…",
     msg_ok="Thank you. Thien Loc Khang has received your request and will reply shortly.",
-    msg_err="Your request could not be sent. Please email Thien Loc Khang directly.", msg_mailto="Opening your email application to complete the request…",
+    msg_err="Your request could not be sent. Please email Thien Loc Khang directly.", msg_mailto="Press Send in the email app that opens. If nothing opens, copy the text below and email it to",
+    copy="Copy request", copied="Copied",
 
     ft_legal="Thien Loc Khang Production and Trading Co., Ltd", ft_legal2="Registered in Vietnam as Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang",
     ft_no="Enterprise code", ft_shop="", ft_privacy="Privacy notice",
@@ -246,9 +250,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta property="og:url" content="{{self_url}}">
 <meta property="og:image" content="https://thienlockhang.pages.dev/assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}assets/css/fonts.css">
 <link rel="stylesheet" href="{{root}}assets/css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"THIEN LOC KHANG PRODUCTION AND TRADING CO., LTD","alternateName":["Thiên Lộc Khang","Công ty TNHH Sản xuất và Thương mại Thiên Lộc Khang"],"url":"https://thienlockhang.pages.dev/","logo":"https://thienlockhang.pages.dev/assets/img/emblem.png","taxID":"0111026839","address":{"@type":"PostalAddress","addressLocality":"Hanoi","addressCountry":"VN"},"email":"linhnhk514@gmail.com"}
@@ -311,7 +313,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       </ul>
     </div>
     <figure class="hero-visual">
-      <img src="{{root}}assets/img/facility-aerial.webp" alt="{{hero_alt}}" width="1290" height="955" fetchpriority="high">
+      <img src="{{root}}assets/img/facility-aerial.webp" alt="{{hero_alt}}" width="1290" height="949" fetchpriority="high">
       <figcaption class="hero-badge"><svg><use href="#i-award"/></svg><span>{{badge}}</span></figcaption>
     </figure>
   </div>
@@ -472,7 +474,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       </ul>
     </div>
     <form class="enq" id="enquiry-form" novalidate
-      data-msg-required="{{msg_required}}" data-msg-sending="{{msg_sending}}" data-msg-ok="{{msg_ok}}" data-msg-err="{{msg_err}}" data-msg-mailto="{{msg_mailto}}">
+      data-msg-required="{{msg_required}}" data-msg-sending="{{msg_sending}}" data-msg-ok="{{msg_ok}}" data-msg-err="{{msg_err}}" data-msg-mailto="{{msg_mailto}}" data-msg-copied="{{copied}}">
       <label class="field"><span>{{f_type}}</span>
         <select name="type" id="f-type">
           <option value="quotation">{{o_quote}}</option><option value="samples">{{o_samples}}</option>
@@ -503,6 +505,10 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="form-foot">
         <button class="btn btn-primary" type="submit">{{f_submit}}</button>
         <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="fallback" id="fallback" hidden>
+        <textarea id="fallback-text" rows="6" readonly aria-label="{{copy}}"></textarea>
+        <button class="btn btn-secondary btn-sm" type="button" id="fallback-copy">{{copy}}</button>
       </div>
     </form>
   </div>
@@ -567,6 +573,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 """
 
 
+def stamp(html):
+    """Add ?v=<content hash> to CSS/JS links so browsers never mix new HTML with old files."""
+    def add(m):
+        f = ROOT / "assets" / m.group(2)
+        return m.group(1) + m.group(2) + "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] + '"'
+    return re.sub(r'((?:href|src)="(?:\.\./)?assets/)((?:css|js)/[\w.-]+)(?:\?v=\w+)?"', add, html)
+
+
 def render(t):
     t = dict(t)
     no = "0111026839"
@@ -580,6 +594,7 @@ def render(t):
     out = TEMPLATE
     for k, v in t.items():
         out = out.replace("{{" + k + "}}", v)
+    out = stamp(out)
     left = [s for s in out.split("{{")[1:]]
     if left:
         raise SystemExit("Missing text for: " + ", ".join(sorted({s.split('}}')[0] for s in left})))
@@ -593,4 +608,6 @@ if __name__ == "__main__":
     (ROOT / "index.html").write_text(render(VI), encoding="utf-8")
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(render(EN), encoding="utf-8")
-    print("Built public/index.html (VI) and public/en/index.html (EN)")
+    shop = ROOT / "shop" / "index.html"
+    shop.write_text(stamp(shop.read_text(encoding="utf-8")), encoding="utf-8")
+    print("Built public/index.html (VI), public/en/index.html (EN); stamped public/shop/index.html")
