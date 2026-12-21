@@ -78,9 +78,9 @@ VI = dict(
     c_h2="Kiểm nghiệm và an toàn thực phẩm", c_sub="Mẫu gạo ST25 Lộc Khang được kiểm nghiệm độc lập tại Viện Kiểm nghiệm và Kiểm định Chất lượng VNTEST.",
     lab_t="Kết quả kiểm nghiệm", lab_meta="Phiếu số DV141810700/01, ngày 23/05/2025",
     st1="98,5%", st1l="Hạt nguyên", st2="1,5%", st2l="Tỷ lệ tấm", st3="11,6%", st3l="Độ ẩm", st4="7,07 g", st4l="Chất đạm / 100 g",
-    nd1="Không phát hiện độc tố vi nấm (aflatoxin, ochratoxin A)",
-    nd2="Không phát hiện dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm",
-    nd3="Không phát hiện vi sinh vật gây bệnh (E. coli, Salmonella)",
+    nd1="Sạch độc tố vi nấm (aflatoxin, ochratoxin A)",
+    nd2="Sạch dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm",
+    nd3="Sạch vi khuẩn gây bệnh (E. coli, Salmonella)",
     lab_note="Kết quả áp dụng cho mẫu được thử nghiệm. Xem đủ 26 chỉ tiêu trong phiếu gốc.",
     docs_t="Hồ sơ gốc", docs_hint="Bấm vào giấy tờ để xem lớn. Địa chỉ cá nhân đã được che.",
     dc1="Phiếu kiểm nghiệm, trang 1", dc2="Phiếu kiểm nghiệm, trang 2", dc3="Chứng nhận mã số mã vạch GS1", dc4="Bản tự công bố sản phẩm",
@@ -90,7 +90,6 @@ VI = dict(
 
     # 06 Solutions
     s_h2="Giải pháp cung ứng", s_sub="Quy cách và điều kiện cung ứng phù hợp với từng mô hình kinh doanh.",
-    s_alt="Gian hàng trưng bày gạo ST25 Lộc Khang túi 5 kg",
     so1t="Phân phối và bán sỉ", so1p="Túi 1 kg, 5 kg có mã vạch, sẵn sàng cho kênh phân phối.",
     so2t="Siêu thị và bán lẻ", so2p="Bao bì in đủ thông tin sản phẩm, mã vạch GS1 tra cứu được.",
     so3t="Nhà hàng và bếp ăn", so3p="Quy cách lớn cho khách sạn, nhà hàng, suất ăn công nghiệp.",
@@ -102,7 +101,7 @@ VI = dict(
     st2t="Gửi mẫu thử", st2p="Đối tác nấu thử và đánh giá chất lượng gạo.",
     st3t="Báo giá", st3p="Thống nhất giá và điều kiện thương mại bằng văn bản.",
     st4t="Ký kết và giao hàng", st4p="Hoàn thiện hợp đồng, chứng từ và lịch giao hàng.",
-    faq_h2="Câu hỏi thường gặp", faq_alt="Nấu thử gạo ST25 Lộc Khang tại gian hàng hội chợ", faq_cap="Nấu thử gạo ST25 tại hội chợ",
+    faq_h2="Câu hỏi thường gặp",
     f1q="Số lượng đặt hàng tối thiểu là bao nhiêu?", f1a="Tùy quy cách và nơi giao hàng. Số lượng tối thiểu được ghi rõ trong từng báo giá.",
     f2q="Có thể nhận mẫu thử không?", f2a="Có. Chọn “Yêu cầu mẫu thử” trong biểu mẫu liên hệ, Thiên Lộc Khang sẽ liên hệ để gửi mẫu.",
     f3q="Điều kiện giao hàng như thế nào?", f3a="Đơn trong nước giao theo thỏa thuận. Đơn xuất khẩu được báo giá theo Incoterms® 2020.",
@@ -110,7 +109,6 @@ VI = dict(
 
     # 08 Contact
     ct_h2="Liên hệ hợp tác", ct_sub="Gửi nhu cầu để nhận báo giá hoặc mẫu thử gạo ST25 Lộc Khang.",
-    ct_alt="Đội ngũ Thiên Lộc Khang tại gian hàng hội chợ",
     c_email="Email", c_phone="Điện thoại", c_wa_chat="Nhắn tin",
     f_type="Tôi muốn", o_quote="Yêu cầu báo giá", o_samples="Yêu cầu mẫu thử", o_partner="Hợp tác phân phối", o_other="Yêu cầu khác",
     f_name="Họ và tên *", f_company="Tên doanh nghiệp *", f_email="Email *", f_phone="Điện thoại / Zalo",
@@ -181,9 +179,9 @@ EN = dict(
     c_h2="Lab tests and food safety", c_sub="A sample of Loc Khang ST25 was tested independently by the VNTEST Institute for Quality Testing and Inspection.",
     lab_t="Lab results", lab_meta="Report No. DV141810700/01, 23 May 2025",
     st1="98.5%", st1l="Whole grain", st2="1.5%", st2l="Broken grain", st3="11.6%", st3l="Moisture", st4="7.07 g", st4l="Protein / 100 g",
-    nd1="No mycotoxins detected (aflatoxins, ochratoxin A)",
-    nd2="No residues detected for the 6 pesticides tested",
-    nd3="No pathogens detected (E. coli, Salmonella)",
+    nd1="Free from mycotoxins (aflatoxins, ochratoxin A)",
+    nd2="Free from residues of the 6 pesticides tested",
+    nd3="Free from pathogenic bacteria (E. coli, Salmonella)",
     lab_note="Results apply to the tested sample. All 26 parameters are in the original report.",
     docs_t="Original documents", docs_hint="Click a document to enlarge (documents are in Vietnamese). Personal addresses are blurred.",
     dc1="Test report, page 1", dc2="Test report, page 2", dc3="GS1 barcode certificate", dc4="Product self-declaration",
@@ -192,7 +190,6 @@ EN = dict(
     decl_note="The product self-declaration is made by the company as required by law; it is not a third-party certification.",
 
     s_h2="Supply solutions", s_sub="Packing and supply terms matched to your business model.",
-    s_alt="Trade fair display of Loc Khang ST25 rice in 5 kg bags",
     so1t="Distribution and wholesale", so1p="Barcoded 1 kg and 5 kg bags, ready for distribution.",
     so2t="Supermarkets and retail", so2p="Fully labelled packs with a verifiable GS1 barcode.",
     so3t="Restaurants and canteens", so3p="Larger packs for hotels, restaurants and catering.",
@@ -203,14 +200,13 @@ EN = dict(
     st2t="Samples", st2p="You cook and assess the rice yourself.",
     st3t="Quotation", st3p="Price and commercial terms agreed in writing.",
     st4t="Contract and delivery", st4p="Contract, documents and delivery schedule.",
-    faq_h2="Frequently asked questions", faq_alt="Cooking Loc Khang ST25 rice for tasting at a trade fair stand", faq_cap="Tasting ST25 at a trade fair",
+    faq_h2="Frequently asked questions",
     f1q="What is the minimum order quantity?", f1a="It depends on packing and destination, and is stated in each quotation.",
     f2q="Can we receive samples?", f2a="Yes. Choose “Request samples” in the contact form and Thien Loc Khang will arrange them with you.",
     f3q="What delivery terms do you offer?", f3a="Domestic delivery is arranged by agreement. Export orders are quoted under Incoterms® 2020.",
     f4q="Can you pack to our specification?", f4a="Yes. Besides 1 kg and 5 kg bags, other weights can be packed per order. Private-label options are discussed case by case.",
 
     ct_h2="Partner with us", ct_sub="Send your requirements for a quotation or samples of Loc Khang ST25.",
-    ct_alt="The Thien Loc Khang team at a trade fair stand",
     c_email="Email", c_phone="Phone", c_wa_chat="Chat",
     f_type="I would like to", o_quote="Request a quotation", o_samples="Request samples", o_partner="Discuss distribution", o_other="Other enquiry",
     f_name="Full name *", f_company="Company *", f_email="Email *", f_phone="Phone / WhatsApp",
@@ -436,15 +432,12 @@ TEMPLATE = r"""<!DOCTYPE html>
 <section class="section section-dark" id="solutions">
   <div class="wrap">
     <header class="sec-head"><h2>{{s_h2}}</h2><p>{{s_sub}}</p></header>
-    <div class="split split-even">
-      <figure class="split-media split-media-wide"><img src="{{root}}assets/img/booth-stand.webp" alt="{{s_alt}}" width="900" height="502" loading="lazy"></figure>
-      <ul class="cards-2x2">
+    <ul class="cards-4">
         <li class="icard icard-dark"><span class="ico"><svg><use href="#i-truck"/></svg></span><h3>{{so1t}}</h3><p>{{so1p}}</p></li>
         <li class="icard icard-dark"><span class="ico"><svg><use href="#i-store"/></svg></span><h3>{{so2t}}</h3><p>{{so2p}}</p></li>
         <li class="icard icard-dark"><span class="ico"><svg><use href="#i-bowl"/></svg></span><h3>{{so3t}}</h3><p>{{so3p}}</p></li>
         <li class="icard icard-dark"><span class="ico"><svg><use href="#i-gift"/></svg></span><h3>{{so4t}}</h3><p>{{so4p}}</p></li>
-      </ul>
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -458,18 +451,12 @@ TEMPLATE = r"""<!DOCTYPE html>
       <li><b>3</b><h3>{{st3t}}</h3><p>{{st3p}}</p></li>
       <li><b>4</b><h3>{{st4t}}</h3><p>{{st4p}}</p></li>
     </ol>
-    <div class="split split-faq">
-      <figure class="split-media split-media-wide">
-        <img src="{{root}}assets/img/booth-tasting.webp" alt="{{faq_alt}}" width="900" height="502" loading="lazy">
-        <figcaption>{{faq_cap}}</figcaption>
-      </figure>
-      <div class="faq">
+    <div class="faq">
         <h3 class="faq-title">{{faq_h2}}</h3>
         <details><summary>{{f1q}}</summary><p>{{f1a}}</p></details>
         <details><summary>{{f2q}}</summary><p>{{f2a}}</p></details>
         <details><summary>{{f3q}}</summary><p>{{f3a}}</p></details>
         <details><summary>{{f4q}}</summary><p>{{f4a}}</p></details>
-      </div>
     </div>
   </div>
 </section>
@@ -480,7 +467,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="contact-info">
       <h2>{{ct_h2}}</h2>
       <p>{{ct_sub}}</p>
-      <img class="contact-photo" src="{{root}}assets/img/booth-team.webp" alt="{{ct_alt}}" width="900" height="502" loading="lazy" data-review="People are shown. Confirm they agree to appear on the website.">
       <ul class="contact-list">
         <li><span>{{c_email}}</span><a data-cfg-href="mailto:{contact.email}" data-cfg-text="contact.email" href="mailto:linhnhk514@gmail.com">linhnhk514@gmail.com</a></li>
         <li><span>{{c_phone}}</span><a data-cfg-href="tel:{contact.phoneHref}" data-cfg-text="contact.phoneDisplay" href="tel:+84983050104">+84 983 050 104</a></li>

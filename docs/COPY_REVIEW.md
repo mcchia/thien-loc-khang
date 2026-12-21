@@ -102,9 +102,9 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `st3l` | Độ ẩm | Moisture |
 | `st4` | 7,07 g | 7.07 g |
 | `st4l` | Chất đạm / 100 g | Protein / 100 g |
-| `nd1` | Không phát hiện độc tố vi nấm (aflatoxin, ochratoxin A) | No mycotoxins detected (aflatoxins, ochratoxin A) |
-| `nd2` | Không phát hiện dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm | No residues detected for the 6 pesticides tested |
-| `nd3` | Không phát hiện vi sinh vật gây bệnh (E. coli, Salmonella) | No pathogens detected (E. coli, Salmonella) |
+| `nd1` | Sạch độc tố vi nấm (aflatoxin, ochratoxin A) | Free from mycotoxins (aflatoxins, ochratoxin A) |
+| `nd2` | Sạch dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm | Free from residues of the 6 pesticides tested |
+| `nd3` | Sạch vi khuẩn gây bệnh (E. coli, Salmonella) | Free from pathogenic bacteria (E. coli, Salmonella) |
 | `lab_note` | Kết quả áp dụng cho mẫu được thử nghiệm. Xem đủ 26 chỉ tiêu trong phiếu gốc. | Results apply to the tested sample. All 26 parameters are in the original report. |
 | `docs_t` | Hồ sơ gốc | Original documents |
 | `docs_hint` | Bấm vào giấy tờ để xem lớn. Địa chỉ cá nhân đã được che. | Click a document to enlarge (documents are in Vietnamese). Personal addresses are blurred. |
@@ -119,7 +119,6 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `decl_note` | Bản tự công bố sản phẩm do doanh nghiệp lập theo quy định, không phải chứng nhận của bên thứ ba. | The product self-declaration is made by the company as required by law; it is not a third-party certification. |
 | `s_h2` | Giải pháp cung ứng | Supply solutions |
 | `s_sub` | Quy cách và điều kiện cung ứng phù hợp với từng mô hình kinh doanh. | Packing and supply terms matched to your business model. |
-| `s_alt` | Gian hàng trưng bày gạo ST25 Lộc Khang túi 5 kg | Trade fair display of Loc Khang ST25 rice in 5 kg bags |
 | `so1t` | Phân phối và bán sỉ | Distribution and wholesale |
 | `so1p` | Túi 1 kg, 5 kg có mã vạch, sẵn sàng cho kênh phân phối. | Barcoded 1 kg and 5 kg bags, ready for distribution. |
 | `so2t` | Siêu thị và bán lẻ | Supermarkets and retail |
@@ -139,8 +138,6 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `st4t` | Ký kết và giao hàng | Contract and delivery |
 | `st4p` | Hoàn thiện hợp đồng, chứng từ và lịch giao hàng. | Contract, documents and delivery schedule. |
 | `faq_h2` | Câu hỏi thường gặp | Frequently asked questions |
-| `faq_alt` | Nấu thử gạo ST25 Lộc Khang tại gian hàng hội chợ | Cooking Loc Khang ST25 rice for tasting at a trade fair stand |
-| `faq_cap` | Nấu thử gạo ST25 tại hội chợ | Tasting ST25 at a trade fair |
 | `f1q` | Số lượng đặt hàng tối thiểu là bao nhiêu? | What is the minimum order quantity? |
 | `f1a` | Tùy quy cách và nơi giao hàng. Số lượng tối thiểu được ghi rõ trong từng báo giá. | It depends on packing and destination, and is stated in each quotation. |
 | `f2q` | Có thể nhận mẫu thử không? | Can we receive samples? |
@@ -151,7 +148,6 @@ Send the suggestions back and they will be applied in `tools/build_pages.py`.
 | `f4a` | Có. Ngoài túi 1 kg và 5 kg, có thể đóng gói khối lượng khác theo đơn hàng. Phương án nhãn riêng được trao đổi theo từng trường hợp. | Yes. Besides 1 kg and 5 kg bags, other weights can be packed per order. Private-label options are discussed case by case. |
 | `ct_h2` | Liên hệ hợp tác | Partner with us |
 | `ct_sub` | Gửi nhu cầu để nhận báo giá hoặc mẫu thử gạo ST25 Lộc Khang. | Send your requirements for a quotation or samples of Loc Khang ST25. |
-| `ct_alt` | Đội ngũ Thiên Lộc Khang tại gian hàng hội chợ | The Thien Loc Khang team at a trade fair stand |
 | `c_email` | Email | Email |
 | `c_phone` | Điện thoại | Phone |
 | `c_wa_chat` | Nhắn tin | Chat |

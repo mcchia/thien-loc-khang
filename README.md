@@ -35,9 +35,9 @@ Preview locally: `python3 -m http.server` inside `public/`.
 8. **Lab report** — the figures come from one 500 g sample (VNTEST, May 2025). Replace with a current report if you have one.
 9. **One product only** — every document (bag, lab report, self-declaration, GS1) covers *Gạo thơm ST25 Lộc Khang*. The "Jasmine 5 %" line existed only in an unfilled quotation template, so it was removed. Add another product only with its own documents.
 10. **Tết gift sets** — the 1 kg pack is confirmed. The catalogue publisher is not named; ask them before listing as a partner.
-11. **People in photos** — the about, solutions, FAQ and contact sections use the trade-fair photo/video frames of 24 Nov 2026 (`booth-*.webp`). Confirm the people shown agree to appear.
+11. **People in photos** — the about section uses a trade-fair photo of 24 Nov 2026 (`booth-staff.webp`). Confirm the people shown agree to appear.
 12. **No downloads** — the site offers "Contact us" only; the "Hồ sơ TLK" PDF contains personal ID numbers and must never be published.
-13. **Vietnamese copy** was rewritten after the content review (8 sections, each with a photo: hero, product, about, mill, lab tests and food safety, supply solutions, process + FAQ, contact). The privacy notice is final wording for the site, but a legal check against Decree 13/2023 is still recommended.
+13. **Vietnamese copy** was rewritten after the content review (8 sections: hero, product, about, mill, lab tests and food safety, supply solutions, process + FAQ, contact). The privacy notice is final wording for the site, but a legal check against Decree 13/2023 is still recommended.
 
 ## Deliberately not on the site
 Prices, payment terms, quotation numbers, director/shareholder names and ID numbers, residential addresses, capital structure, customer names, and any claim of export history, certifications (BRC, ISO, HACCP, GlobalG.A.P., organic), capacity or testimonials — none are supported by the supplied files.
