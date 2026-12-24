@@ -7,9 +7,9 @@ if(C.allowIndexing){const r=document.querySelector('meta[name=robots]');if(r)r.r
 all("[data-need]").forEach(a=>a.addEventListener("click",()=>{$("need").value=a.dataset.need;if(a.dataset.pack)$("pack").value=a.dataset.pack}));
 const q=new URLSearchParams(location.search).get("enquiry");
 if(q&&{quotation:1,samples:1}[q]&&$("need").querySelector(`[value="${q}"]`))$("need").value=q;
-/* giấy tờ: ưu tiên bản gốc nét hơn trên máy chủ, nếu không có thì dùng bản kèm trang */
+/* giấy tờ: data-doc có thể gồm nhiều trang, cách nhau bằng dấu cách */
 const d=$("view");
-all("[data-doc]").forEach(b=>b.addEventListener("click",()=>{const im=d.querySelector("img");im.onerror=()=>{im.onerror=null;im.src=b.querySelector("img").src};im.src=b.dataset.doc;im.alt=b.innerText;d.querySelector("p").textContent=b.innerText;d.showModal()}));
+all("[data-doc]").forEach(b=>b.addEventListener("click",()=>{d.querySelectorAll("img").forEach(x=>x.remove());b.dataset.doc.split(" ").forEach((u,i)=>{const im=new Image();im.src=u;im.alt=b.dataset.t+", trang "+(i+1);d.append(im)});d.querySelector("p").textContent=b.dataset.t;d.showModal();d.scrollTop=0}));
 d.addEventListener("click",e=>{if(e.target===d||e.target.closest("button"))d.close()});
 /* form */
 const f=$("ask"),m=$("msg"),s=$("sent");
@@ -38,12 +38,15 @@ const bar=document.querySelector(".bar"),see={hero:true,form:false};
 new IntersectionObserver(es=>{es.forEach(e=>{see[e.target.id==="form"?"form":"hero"]=e.isIntersecting});bar.classList.toggle("on",!see.hero&&!see.form)}).observe(document.querySelector(".hero"));
 const io=new IntersectionObserver(es=>{see.form=es[0].isIntersecting;bar.classList.toggle("on",!see.hero&&!see.form)});io.observe($("form"));
 /* trang Tết */
-if($("left")){
-  const day=x=>Date.parse(x+"T00:00:00+07:00"),now=Date.now(),n=Math.ceil((day("2027-02-06")-now)/864e5);
-  $("left").textContent=n>0?`Còn ${n} ngày nữa là Tết`:"Chúc mừng năm mới Đinh Mùi";
+if($("calc")){
+  const day=x=>Date.parse(x+"T00:00:00+07:00"),now=Date.now();
   all("[data-from]").forEach(li=>{const a=day(li.dataset.from),z=day(li.dataset.to)+864e5;if(now>=a&&now<z)li.classList.add("now");else if(now>=z)li.classList.add("past")});
-  const c=$("calc"),fmt=x=>x.toLocaleString("vi-VN");
-  const run=()=>{const p=Math.min(1e5,Math.max(0,Math.floor(+c.people.value||0))),b=+c.per.value,k=+c.size.value;$("bags").textContent=fmt(p*b)+" túi";$("kg").textContent=`${fmt(p)} người × ${b} túi ${k} kg = ${fmt(p*b*k)} kg gạo`;return{p,b,k}};
+  const c=$("calc"),fmt=x=>x.toLocaleString("vi-VN"),pile=$("pile"),pic=pile.dataset.img;
+  const run=()=>{const p=Math.min(1e5,Math.max(0,Math.floor(+c.people.value||0))),b=+c.per.value,k=+c.size.value,n=p*b;
+    $("bags").innerHTML=fmt(n)+" <small>túi</small>";$("kg").textContent=`${fmt(p)} người, mỗi người ${b} túi ${k} kg. Tổng cộng ${fmt(n*k)} kg gạo.`;
+    let u=1;for(const q of[1,2,5,10,20,50,100,200,500,1e3,2e3,5e3,1e4])if(n/q<=60){u=q;break}
+    const m=Math.ceil(n/u);while(pile.children.length>m)pile.lastChild.remove();while(pile.children.length<m){const i=new Image(27,48);i.src=pic;i.alt="";pile.append(i)}
+    $("pnote").textContent=u>1?`Mỗi hình là ${fmt(u)} túi.`:"";return{p,b,k}};
   c.addEventListener("input",run);c.addEventListener("submit",e=>e.preventDefault());run();
   $("use").addEventListener("click",()=>{const r=run();$("need").value="staff";$("pack").value=r.k+"kg";f.qty.value=`${fmt(r.p*r.b)} túi ${r.k} kg (${fmt(r.p)} người, mỗi người ${r.b} túi)`});
 }

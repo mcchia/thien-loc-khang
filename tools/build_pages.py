@@ -239,9 +239,6 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta property="og:url" content="{{self_url}}">
 <meta property="og:image" content="https://thienlockhang.pages.dev/assets/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{root}}assets/css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Thiên Lộc Khang","url":"https://thienlockhang.pages.dev/","logo":"https://thienlockhang.pages.dev/assets/img/emblem.png","email":"linhnhk514@gmail.com"}
@@ -561,7 +558,7 @@ if __name__ == "__main__":
     diff = set(VI) ^ set(EN)
     if diff:
         raise SystemExit("VI and EN lists differ: " + ", ".join(sorted(diff)))
-    # The Vietnamese pages (index.html, tet/index.html) are edited by hand since Dec 2026.
+    # The Vietnamese pages (index.html, tet/index.html) are built by tools/build_lp.py.
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(render(EN), encoding="utf-8")
     for page in ("index.html", "tet/index.html", "en/index.html", "shop/index.html"):
