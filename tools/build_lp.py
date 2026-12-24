@@ -55,12 +55,11 @@ def order(h2, lead, tag, opts, qty_ph, by=""):
 <ul><li><span>Điện thoại, Zalo</span><a href="tel:+84862598768">0862 598 768</a></li><li><span>Email</span><a href="mailto:linhnhk514@gmail.com">linhnhk514@gmail.com</a></li></ul></div>
 <div class="card" id="card"><div class="tabs" role="tablist" aria-label="Bạn mua cho ai"><button type="button" role="tab" id="t-home" data-tab="home" aria-controls="p-home" aria-selected="true">Gia đình</button><button type="button" role="tab" id="t-biz" data-tab="biz" aria-controls="p-biz" aria-selected="false" tabindex="-1">Doanh nghiệp</button></div>
 <form id="p-home" role="tabpanel" aria-labelledby="t-home" data-title="{tag} Đơn gia đình" novalidate>
-<div class="bags" id="bags-home"></div>
+<div class="bags" id="bags-home"></div><p class="sum" id="sum" aria-live="polite"></p>
 <div class="two"><label>Họ và tên<input name="name" autocomplete="name" required></label><label>Số điện thoại<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label></div>
 <label>Địa chỉ nhận hàng<input name="address" autocomplete="street-address" placeholder="Số nhà, đường, phường, tỉnh" required></label>
 <fieldset><legend>Thanh toán</legend><div class="seg"><label><input type="radio" name="payment" value="cod" checked><span>Khi nhận hàng</span></label><label><input type="radio" name="payment" value="bank"><span>Chuyển khoản</span></label></div></fieldset>
 <label>Ghi chú <em>(nếu có)</em><input name="note" placeholder="Giờ nhận hàng, người nhận thay"></label>{HP}
-<p class="sum" id="sum" aria-live="polite"></p>
 <button class="btn" type="submit">Gửi đơn đặt gạo</button><p class="msg" role="status"></p>{PRIV}</form>
 <form id="p-biz" role="tabpanel" aria-labelledby="t-biz" data-title="{tag} Yêu cầu doanh nghiệp" novalidate>
 <label>Bạn cần<select name="need" id="need" data-l="Nhu cầu">{o}</select></label>
@@ -93,9 +92,9 @@ I = "assets/lp/img/"
 A = hero(I, "xanh", "Gạo ST25 Lộc&nbsp;Khang <i>cho&nbsp;mỗi&nbsp;bữa&nbsp;cơm</i>", "Hạt dài, cơm dẻo, thơm nhẹ. Túi 1 kg và 5 kg cho bữa ăn gia đình và cho nhu cầu của doanh nghiệp.",
     '<a class="btn" href="#order" data-tab="home">Đặt gạo cho gia đình</a>', '<a class="btn line" href="#order" data-tab="biz" data-need="quotation">Báo giá cho doanh nghiệp</a>') + f"""
 
-<section class="prod" id="product"><img src="{I}xoi.webp" alt="Cơm trắng vừa chín đang được xới ra đĩa, khói bốc lên" width="1340" height="894" loading="lazy"><div class="t"><h2>Hạt dài, cơm&nbsp;dẻo, thơm&nbsp;nhẹ</h2>{SPEC}<p class="fine">Thông số theo công bố trên bao bì.</p></div></section>
+<section class="prod" id="product"><img src="{I}xoi.webp" alt="Cơm trắng vừa chín đang được xới ra đĩa, khói bốc lên" width="930" height="700" loading="lazy"><div class="t"><h2>Hạt dài, cơm&nbsp;dẻo, thơm&nbsp;nhẹ</h2>{SPEC}<p class="fine">Thông số theo công bố trên bao bì.</p></div></section>
 
-<section class="sec" id="origin"><div class="w"><div class="top"><h2>Rõ nơi xay xát, đủ giấy tờ để&nbsp;xem</h2><p class="lead">Gạo được xay xát tại nhà máy đối tác ở Long An, nay thuộc tỉnh Tây Ninh, trên dây chuyền Bühler. Máy quang học SORTEX loại hạt lỗi và hạt khác màu trước khi đóng túi.</p></div>
+<section class="sec" id="origin"><div class="w"><div class="top"><h2>Nguồn gốc và hồ sơ sản&nbsp;phẩm</h2><p class="lead">Gạo được xay xát tại nhà máy đối tác ở Long An, nay thuộc tỉnh Tây Ninh, trên dây chuyền Bühler. Máy quang học SORTEX loại hạt lỗi và hạt khác màu trước khi đóng túi.</p></div>
 <div class="media"><figure><img src="{I}nhamay.webp" alt="Nhà máy đối tác giữa đồng lúa, nhìn từ trên cao" loading="lazy"><figcaption>Nhà máy đối tác giữa đồng lúa</figcaption></figure><figure><img src="{I}sortex.webp" alt="Máy phân loại quang học SORTEX" loading="lazy"><figcaption>Máy phân loại quang học SORTEX</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/img/event-poster.jpg" aria-label="Gian hàng Thiên Lộc Khang tại hội chợ"><source src="assets/video/event.mp4" type="video/mp4"></video><figcaption>Gian hàng Thiên Lộc Khang tại hội chợ</figcaption></figure></div>
 {docs("")}<p class="fine">Kết quả kiểm nghiệm có giá trị với mẫu gửi thử. Địa chỉ trên giấy tờ đã được che.</p></div></section>
 

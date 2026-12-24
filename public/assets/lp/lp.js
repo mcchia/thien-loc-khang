@@ -16,7 +16,7 @@ all("[data-tab]").forEach(b=>b.addEventListener("click",e=>{tab(b.dataset.tab);n
   if(b.tagName==="A"){e.preventDefault();const el=innerWidth>820?$("order"):$("card");el.scrollIntoView({behavior:smooth,block:"start"});history.replaceState(null,"",b.dataset.tab==="biz"?"#doanh-nghiep":"#gia-dinh")}}));
 document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){tab(cur==="home"?"biz":"home");$("t-"+cur).focus()}});
 const enq={quotation:"quotation",samples:"samples"}[qs.get("enquiry")];
-const byHash=()=>{const h=location.hash,b=h==="#doanh-nghiep"||h==="#contact"||enq;if(b||h==="#gia-dinh"){tab(b?"biz":"home");need(enq);setTimeout(()=>$("card").scrollIntoView(),60)}else tab(cur)};
+const byHash=()=>{const h=location.hash,b=h==="#doanh-nghiep"||h==="#contact"||enq;if(b||h==="#gia-dinh"){tab(b?"biz":"home");need(enq);const go=()=>$("card").scrollIntoView({behavior:"instant",block:"start"});setTimeout(go,60);if(document.readyState!=="complete")addEventListener("load",()=>setTimeout(go,80),{once:true})}else tab(cur)};
 byHash();addEventListener("hashchange",byHash);
 /* chọn số túi */
 const items=S.products||[{weightKg:1},{weightKg:5}],list=[...items].sort((a,b)=>b.weightKg-a.weightKg),qty={1:0,5:1};
