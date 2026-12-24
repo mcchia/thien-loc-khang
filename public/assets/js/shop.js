@@ -121,6 +121,8 @@
   function showDone(o, text, sent) {
     form.hidden = true; var box = $("done"); box.hidden = false;
     $("d-code").textContent = o.code;
+    $("d-title").textContent = sent ? "Đã nhận đơn hàng" : "Còn một bước nữa";
+    box.querySelector(".done-ico").hidden = !sent;
     $("d-next").hidden = !sent;
     $("d-manual").hidden = sent;
     if (!sent) {

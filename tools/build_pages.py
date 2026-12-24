@@ -37,10 +37,8 @@ VI = dict(
     # 01 Hero
     hero_h1="Gạo thơm ST25 Lộc Khang<br><em>cho đối tác doanh nghiệp</em>",
     hero_p="100% giống ST25, xay xát trên dây chuyền hiện đại, có phiếu kiểm nghiệm độc lập và đóng gói theo yêu cầu.",
-    tb1="Giống gạo đạt giải năm 2019", tb2="Kiểm nghiệm độc lập", tb3="Đóng gói theo yêu cầu",
+    tb1="Có mã vạch GS1", tb2="Kiểm nghiệm độc lập", tb3="Đóng gói theo yêu cầu",
     hero_alt="Nhà máy xay xát giữa cánh đồng lúa Đồng bằng sông Cửu Long",
-    badge="<b>Giống lúa ST25</b> của kỹ sư Hồ Quang Cua đoạt giải “Gạo ngon nhất thế giới” 2019 do The Rice Trader tổ chức",
-    src="Xem nguồn", src_vi="Tuổi Trẻ (tiếng Việt)", src_en="Tuoi Tre News (tiếng Anh)",
 
     # 02 Product
     p_h2="Gạo thơm ST25 Lộc Khang", p_sub="Hạt dài, cơm dẻo, thơm nhẹ. Phù hợp cho bán lẻ, bếp ăn và quà tặng.",
@@ -76,11 +74,7 @@ VI = dict(
 
     # 05 Food safety
     c_h2="Kiểm nghiệm và an toàn thực phẩm", c_sub="Mẫu gạo ST25 Lộc Khang được kiểm nghiệm độc lập tại Viện Kiểm nghiệm và Kiểm định Chất lượng VNTEST.",
-    lab_t="Kết quả kiểm nghiệm", lab_meta="Phiếu số DV141810700/01, ngày 23/05/2025",
-    st1="98,5%", st1l="Hạt nguyên", st2="1,5%", st2l="Tỷ lệ tấm", st3="11,6%", st3l="Độ ẩm", st4="7,07 g", st4l="Đạm / 100 g",
-    nd1="Không độc tố vi nấm (aflatoxin, ochratoxin A)",
-    nd2="Không dư lượng 6 hoạt chất thuốc bảo vệ thực vật được kiểm",
-    nd3="Không vi khuẩn gây bệnh (E. coli, Salmonella)",
+    lab_t="Phiếu kiểm nghiệm gồm những gì", lg1="Chất lượng hạt và dinh dưỡng", lg2="Độc tố vi nấm và kim loại nặng", lg3="Thuốc bảo vệ thực vật và vi sinh", lab_meta="Phiếu số DV141810700/01, ngày 23/05/2025",
     lab_note="Kết quả áp dụng cho mẫu được thử nghiệm. Xem đủ 26 chỉ tiêu trong phiếu gốc.",
     docs_t="Hồ sơ gốc", docs_hint="Bấm vào giấy tờ để xem lớn. Địa chỉ cá nhân đã được che.",
     dc1="Phiếu kiểm nghiệm, trang 1", dc2="Phiếu kiểm nghiệm, trang 2", dc3="Chứng nhận mã số mã vạch GS1", dc4="Bản tự công bố sản phẩm",
@@ -143,10 +137,8 @@ EN = dict(
 
     hero_h1="Loc Khang ST25 fragrant rice<br><em>for business partners</em>",
     hero_p="100% ST25 rice, milled on modern lines, independently lab-tested and packed to your requirements.",
-    tb1="Award-winning variety (2019)", tb2="Independently tested", tb3="Packed to order",
+    tb1="GS1 barcode", tb2="Independently tested", tb3="Packed to order",
     hero_alt="Rice mill among the rice fields of the Mekong Delta",
-    badge="<b>The ST25 rice variety</b>, bred by engineer Ho Quang Cua, won “World's Best Rice” 2019, organised by The Rice Trader",
-    src="View sources", src_vi="Tuổi Trẻ (Vietnamese)", src_en="Tuoi Tre News (English)",
 
     p_h2="Loc Khang ST25 Fragrant Rice", p_sub="Long grains that cook soft with a light fragrance. Suited to retail, kitchens and gifting.",
     p_alt="Loc Khang ST25 fragrant rice, 5 kg bag",
@@ -178,12 +170,8 @@ EN = dict(
     fp5t="Food-safety certified facility", fp5p="Certificate No. 129/2023/NNPTNT-LAN.",
 
     c_h2="Lab tests and food safety", c_sub="A sample of Loc Khang ST25 was tested independently by the VNTEST Institute for Quality Testing and Inspection.",
-    lab_t="Lab results", lab_meta="Report No. DV141810700/01, 23 May 2025",
-    st1="98.5%", st1l="Whole grain", st2="1.5%", st2l="Broken grain", st3="11.6%", st3l="Moisture", st4="7.07 g", st4l="Protein / 100 g",
-    nd1="No mycotoxins (aflatoxins, ochratoxin A)",
-    nd2="No residues of the 6 pesticides tested",
-    nd3="No pathogenic bacteria (E. coli, Salmonella)",
-    lab_note="Results apply to the tested sample. All 26 parameters are in the original report.",
+    lab_t="What the lab report covers", lg1="Grain quality and nutrition", lg2="Mycotoxins and heavy metals", lg3="Pesticide residues and microbiology", lab_meta="Report No. DV141810700/01, 23 May 2025",
+    lab_note="26 parameters in total. Open the original report to read every result; results apply to the tested sample.",
     docs_t="Original documents", docs_hint="Click a document to enlarge (documents are in Vietnamese). Personal addresses are blurred.",
     dc1="Test report, page 1", dc2="Test report, page 2", dc3="GS1 barcode certificate", dc4="Product self-declaration",
     gs1_t="Verify the product", gs1_p="Scan the QR code to see the product record on GS1 Vietnam.", gs1_link="Look up on GS1 Vietnam ↗",
@@ -218,7 +206,7 @@ EN = dict(
     f_consent="I agree that Thien Loc Khang may use this information to respond to my request. *", f_submit="Send request",
     msg_required="Please complete the required fields and tick the consent box.", msg_sending="Sending…",
     msg_ok="Thank you. Thien Loc Khang has received your request and will reply shortly.",
-    msg_err="Your request could not be sent. Please email Thien Loc Khang directly.", msg_mailto="Opening your email application to complete the request…",
+    msg_err="Your request could not be sent. Please email Thien Loc Khang directly.", msg_mailto="Your request has not been sent yet. Please press Send in your email application. If it did not open, email linhnhk514@gmail.com or call +84 862 598 768.",
 
     ft_legal="Thien Loc Khang Production and Trading Co., Ltd", ft_shop="", ft_privacy="Privacy notice",
     pv_t="Privacy notice",
@@ -312,18 +300,13 @@ TEMPLATE = r"""<!DOCTYPE html>
         <a class="btn btn-secondary" href="#contact" data-enquiry="samples">{{cta_samples}}</a>
       </div>
       <ul class="trust">
-        <li><svg><use href="#i-award"/></svg>{{tb1}}</li>
+        <li><svg><use href="#i-shield"/></svg>{{tb1}}</li>
         <li><svg><use href="#i-lab"/></svg>{{tb2}}</li>
         <li><svg><use href="#i-box"/></svg>{{tb3}}</li>
       </ul>
     </div>
     <figure class="hero-visual">
       <img src="{{root}}assets/img/facility-aerial.webp" alt="{{hero_alt}}" width="1290" height="955" fetchpriority="high">
-      <figcaption class="hero-badge"><svg><use href="#i-award"/></svg><div><span>{{badge}}</span>
-        <details class="src"><summary>{{src}}</summary>
-          <a href="https://tuoitre.vn/lan-dau-tien-viet-nam-dat-giai-gao-ngon-nhat-the-gioi-20191112175951791.htm" target="_blank" rel="noopener" hreflang="vi">{{src_vi}} ↗</a>
-          <a href="https://tuoitrenews.vn/news/business/20191113/vietnam-wins-worlds-best-rice-title-for-1st-time/51859.html" target="_blank" rel="noopener" hreflang="en">{{src_en}} ↗</a>
-        </details></div></figcaption>
     </figure>
   </div>
 </section>
@@ -399,12 +382,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <article class="panel" data-flag="showLabResults">
         <h3>{{lab_t}}</h3>
         <p class="meta">{{lab_meta}}</p>
-        <div class="stats">
-          <div><b>{{st1}}</b><span>{{st1l}}</span></div><div><b>{{st2}}</b><span>{{st2l}}</span></div>
-          <div><b>{{st3}}</b><span>{{st3l}}</span></div><div><b>{{st4}}</b><span>{{st4l}}</span></div>
-        </div>
         <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>{{nd1}}</li><li><svg><use href="#i-check"/></svg>{{nd2}}</li><li><svg><use href="#i-check"/></svg>{{nd3}}</li>
+          <li><svg><use href="#i-check"/></svg>{{lg1}}</li><li><svg><use href="#i-check"/></svg>{{lg2}}</li><li><svg><use href="#i-check"/></svg>{{lg3}}</li>
         </ul>
         <p class="note">{{lab_note}}</p>
       </article>
@@ -574,7 +553,7 @@ def stamp_assets(path):
     def repl(m):
         f = ROOT / "assets" / m.group(2)
         return m.group(1) + "assets/" + m.group(2) + "?v=" + hashlib.md5(f.read_bytes()).hexdigest()[:8]
-    html = re.sub(r'((?:\.\./|/)?)assets/((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?', repl, html)
+    html = re.sub(r'((?:\.\./|/)?)assets/((?:css|js|lp)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?', repl, html)
     path.write_text(html, encoding="utf-8")
 
 
@@ -582,9 +561,9 @@ if __name__ == "__main__":
     diff = set(VI) ^ set(EN)
     if diff:
         raise SystemExit("VI and EN lists differ: " + ", ".join(sorted(diff)))
-    (ROOT / "index.html").write_text(render(VI), encoding="utf-8")
+    # The Vietnamese pages (index.html, tet/index.html) are edited by hand since Dec 2026.
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(render(EN), encoding="utf-8")
-    for page in ("index.html", "en/index.html", "shop/index.html"):
+    for page in ("index.html", "tet/index.html", "en/index.html", "shop/index.html"):
         stamp_assets(ROOT / page)
-    print("Built public/index.html (VI) and public/en/index.html (EN); asset versions stamped")
+    print("Built public/en/index.html (EN); asset versions stamped")

@@ -93,14 +93,10 @@ window.TLK_CONFIG = {
     // [REVIEW] Bank account for VietQR transfers. bankId = bank short name or BIN as listed on
     // vietqr.io (e.g. "vcb", "tcb", "mb", "acb", "bidv", "vietinbank"). While empty, bank-transfer
     // customers are told you will send details when you call.
-    // The QR the owner supplied (TPBank) decodes to this account. The page builds a VietQR code with the
-    // order code as transfer note; if img.vietqr.io is unreachable it shows the owner's static QR (qrImage).
-    // [REVIEW] The account is in a personal name. A company account looks more trustworthy to buyers.
-    // QR is switched OFF until prices are shown (owner decision). Set showQr: true to bring it back
-    // exactly as before; the bank details and the static QR image are kept.
+    // Bank details were removed (Dec 2026) because this file is public. Fill them in only when
+    // prices are shown and the QR is wanted, then set showQr: true.
     showQr: false,
-    bank: { bankId: "TPB", accountNumber: "10002336645", accountName: "NGO HOANG KHANH LINH",
-            qrImage: "/assets/img/qr-tpbank.webp" }
+    bank: { bankId: "", accountNumber: "", accountName: "", qrImage: "" }
   },
 
   // Set to true only after you have reviewed every [REVIEW] item.
