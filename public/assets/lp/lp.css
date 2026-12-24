@@ -69,3 +69,4 @@ dialog{border:0;border-radius:20px;padding:58px 16px 16px;width:min(860px,94vw);
 .b .hero .w{grid-template-columns:1fr;padding:26px 0 64px;gap:44px;min-height:0}.tray{justify-self:center;width:calc(100% - 28px)}.tray .bag{left:-3%}.gift{grid-template-columns:1fr;gap:44px}.ring{width:250px;margin-bottom:22px}.calc .out{margin:0 10px 10px}.out .btn{align-self:stretch}.b .prod .t{padding:0}.when{grid-template-columns:1fr}.when li{border-top:0;border-left:1px solid var(--gold);padding:0 0 30px 26px}.when li:before{left:-6px;top:9px}.bar{display:flex}footer{padding-bottom:110px}}
 @media(max-width:480px){.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:821px){.b .hero .copy>p:not(.date){max-width:22em}}
