@@ -66,3 +66,9 @@ A custom domain such as thienlockhang.vn is the only paid item (domain registrat
 
 ## Images
 Food, rice and paddy photos are real photographs from Unsplash (free licence), cut out or cropped; never AI-generated (owner rule, Dec 2026). The rice in the clay bowl is composited from a long-grain photo. Unsplash IDs: Y0SeiGEl2L4, M5hX7319EBA, q5oFM2GYbWM, 3zplOwmV6v0, f9my1cgdwu4, biWHRJb1QJc, LCNjZNTRp78, zHOXaLZcmnI.
+
+## Countdown and season switch
+`season` in `public/assets/js/config.js` holds three Vietnam-time moments: the main page turns into `/tet/` at `start`, the Tet page counts down to `eve`, and visitors go back to the main page from `end`. Test with `/?dem=10` (10 seconds left). `/?trang=chinh` always shows the main page.
+
+## Games
+`public/assets/lp/game.js`: "Nhat san" on the main page, "Hung loc" and the greeting card on the Tet page. No prizes are promised and nothing a visitor types into the card leaves the browser.

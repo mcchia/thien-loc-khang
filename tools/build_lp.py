@@ -153,7 +153,7 @@ B = hero(T, "b", "Tết&nbsp;bắt&nbsp;đầu <i>từ&nbsp;bữa&nbsp;cơm</i>"
 <label for="per">Mỗi người<select id="per" name="per"><option value="1">1 túi</option><option value="2">2 túi</option><option value="3">3 túi</option><option value="4">4 túi</option></select></label></div></form></div>
 <div class="out"><div aria-live="polite"><strong id="bags"></strong><p id="kg"></p></div><a class="btn" id="use" href="#order" data-tab="biz" data-need="staff">Nhận báo giá theo số lượng này</a></div></div></section>
 
-<section class="sec" id="why"><div class="w split"><div class="pic"><img src="{T}samvay.webp" alt="Gia đình ba thế hệ mặc áo dài quây quần bên mâm cơm Tết" width="885" height="750" loading="lazy"></div>
+<section class="sec" id="why"><div class="w split"><div class="pic"><img src="{T}xoi.webp" alt="Cơm nóng vừa chín đang được xới ra, khói bốc lên" width="930" height="790" loading="lazy"></div>
 <div><h2>Một món quà, nhiều bữa&nbsp;cơm</h2><p class="lead">Trước giao thừa, nhiều nhà vẫn giữ nếp đong đầy hũ gạo để mong một năm no đủ. Tặng gạo ngày Tết là gửi lời thăm hỏi giản dị ấy đến gian bếp của người mình thương.</p><p class="lead">Tên Lộc Khang gợi lộc và an khang, vốn đã là lời chúc đầu năm.</p><p class="fine">Gạo dùng bao bì thường ngày, hiện chưa có hộp quà riêng cho Tết.</p></div></div></section>
 
 <section class="sec flush" id="hung-loc"><div class="w panel game loc"><div class="say2"><h2>Hứng lộc đầu&nbsp;xuân</h2><p>Di chuyển túi gạo để hứng bao lì xì trong 25 giây. Xong lượt, bạn mở một lời chúc và gửi thành thiệp cho người đang chờ mình về ăn cơm.</p><p class="how">Kéo ngón tay hoặc chuột, hay dùng phím mũi tên. Bao vàng được 3 điểm.</p></div>
