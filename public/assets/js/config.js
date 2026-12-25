@@ -35,6 +35,15 @@ window.TLK_CONFIG = {
     streetAddressVi: ""
   },
 
+  // SEASON SWITCH. At "start" the main page turns into the Tet page by itself (countdown reaches 00:00:00),
+  // and at "end" visitors are sent back to the main page. "eve" is the countdown shown on the Tet page.
+  // Times are Vietnam time (+07:00). Test any time with  /?dem=10  (pretends 10 seconds are left).
+  season: {
+    start: "2027-01-01T00:00:00+07:00",
+    eve:   "2027-02-06T00:00:00+07:00",   // Giao thua, mung 1 Tet Dinh Mui
+    end:   "2027-02-21T00:00:00+07:00"    // the day after Ram thang Gieng
+  },
+
   // Enquiry form.
   // The site is static, so it needs a form-handling service to deliver enquiries to a CRM/inbox.
   // [REVIEW] Create a free endpoint (e.g. Formspree, Getform, Basin) and paste its URL below.

@@ -6,8 +6,6 @@ if(C.allowIndexing)document.querySelector("meta[name=robots]")?.remove();
 const qs=new URLSearchParams(location.search);
 let ref="";try{ref=document.referrer&&new URL(document.referrer).host!==location.host?new URL(document.referrer).hostname:""}catch(_){}
 const source=[qs.get("utm_source"),qs.get("utm_campaign")].filter(Boolean).join(" / ")||ref||"direct";
-/* đầu trang */
-const hd=document.querySelector(".hd"),onS=()=>hd.classList.toggle("on",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
 /* hai thẻ Gia đình, Doanh nghiệp */
 const P={home:$("p-home"),biz:$("p-biz")},sent=$("sent");let cur="home";
 function tab(k){cur=k;sent.hidden=true;for(const n in P){P[n].hidden=n!==k;const t=$("t-"+n);t.setAttribute("aria-selected",n===k);t.tabIndex=n===k?0:-1}}
